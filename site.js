@@ -93,6 +93,7 @@ $('#motion').onclick=()=>{
 // The name stays in document order. The header takes over at exactly the same scale.
 const hero=$('.hero'), stage=$('.stage'), title=$('h1'), mark=$('.mark');
 const bio=$('.identity p'), cue=$('.down'), header=$('header');
+const scenes=[...document.querySelectorAll('.portrait,.label,.project,#contact')];
 let geometry, scheduled=false;
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function measure(){
@@ -125,6 +126,7 @@ function renderScroll(){
   if(!window.still && offset<height*2.6)lines.style.transform='rotate('+((offset/height-1.25)*39)+'deg)';
   hero.style.setProperty('--ink',window.still?0:1-ease(offset/(height*.52)));
   header.classList.toggle('docked',dock);
+  paintScenes();
 }
 function onScroll(){
   if(!scheduled){scheduled=true;requestAnimationFrame(renderScroll)}
@@ -146,3 +148,36 @@ highlight();
 document.fonts.ready.then(measure);
 reduced.onchange=fine.onchange=sync;
 sync();
+
+// Video downloads start only after a visitor chooses a walkthrough.
+const film=$('#film'), video=$('#film video');
+for(const link of document.querySelectorAll('.watch')){
+  link.onclick=e=>{
+    if(!film.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    $('#film-name').textContent=link.closest('article').querySelector('h3').textContent+' · Demo';
+    $('#film-text').textContent=link.dataset.description;
+    video.src=link.href;
+    film.showModal();
+    video.play().catch(()=>{}); // Native controls remain available if playback is blocked.
+  };
+}
+$('#film button').onclick=()=>film.close();
+film.onclick=e=>{if(e.target===film)film.close()};
+film.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
+
+// Keep the controls stationary. Move the two product layers at different speeds.
+function paintScenes(){
+  if(window.still){lines.style.transform='';return}
+  const h=innerHeight;
+  const positions=scenes.map(el=>el.getBoundingClientRect());
+  positions.forEach(({top,bottom,height},i)=>{
+    if(bottom<0||top>h)return;
+    const scene=scenes[i];
+    const entry=1-ease((h-top)/(h*.52));
+    const travel=2*ease((top+height*.5)/h)-1;
+    scene.style.setProperty('--rise',(-Math.min(32,h*.04)*entry)+'px');
+    scene.style.setProperty('--depth',(travel*Math.min(innerWidth*.025,24))+'px');
+    scene.style.setProperty('--zoom',1-.065*entry);
+  });
+}

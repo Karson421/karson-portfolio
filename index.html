@@ -4,7 +4,7 @@
 <meta name="description" content="Karson Sun — full-stack developer open to roles in New Zealand. Selected work in mobile apps, AI and web development.">
 <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="assets/ks.svg"><title>Karson Sun · Selected Work</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 <body id="top">
 
 <header>
@@ -40,11 +40,13 @@
   <div class="story">
     <small>01　 /　 Mobile & web</small>
     <h3>Larder</h3>
-    <h4>Turn a fridge photo into a week of meals.</h4>
-    <p>Start with what’s in the fridge. Choose a recipe, adjust portions and send the ingredients to a shopping list.</p>
+    <h4>From fridge photo to dinner plan.</h4>
+    <p>Generate a recipe, adjust it for the people at the table and send the ingredients to a shopping list.</p>
     <p class="stack">React Native · Expo · ASP.NET Core · PostgreSQL</p>
-    <details><summary>Why show the recipe first?</summary><p>DeepSeek returns the instructions before Muse finishes the cover. Each card updates independently, so an image delay never blocks the cooking steps. The server reuses matching covers and limits paid requests.</p></details>
-    <a class="link" href="https://github.com/Karson421/larder-showcase">View source <span>↗</span></a>
+    <details><summary>What changes when portions change?</summary><p>The recipe keeps its original quantities. Each tap updates one serving count, bounded between 1 and 12. The display calculates each amount from the original value, so repeated changes don’t compound rounding errors.</p><a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/RecipeDetailScreen.tsx#L611-L659">See portion scaling ↗</a>
+      <p>AI images have a different constraint. Two requests for the same cover can arrive together. The API checks the cache inside a lock, before spending quota on a new image.</p>
+      <a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/backend/RecipeCovers.cs#L72-L91">See the cover API ↗</a></details>
+    <div class="actions"><a class="watch" href="assets/larder.mp4" data-description="Open Chicken à la King, change one portion to three, then return to two. The chicken quantity goes from 450 g to 1,350 g to 900 g."><i aria-hidden="true">▶</i> Watch demo <small>0:12</small></a><a class="link" href="https://github.com/Karson421/larder-showcase">View source <span>↗</span></a></div>
   </div>
   <div class="showcase">
     <div class="screen">
@@ -61,11 +63,11 @@
   <div class="story">
     <small>02　 /　 Web</small>
     <h3>ArcanaVerse</h3>
-    <h4>Explore a deck of 78 tarot cards.</h4>
-    <p>Look up a card, check a daily fortune or follow a guided reading as the text arrives.</p>
+    <h4>Find any card in a deck of 78.</h4>
+    <p>Only 18 cards appear at first. Search for The Moon and open its meaning without loading another page.</p>
     <p class="stack">React · ASP.NET Core · Streaming AI</p>
-    <details><summary>How does the gallery stay responsive?</summary><p>The gallery searches all 78 card names but renders 18 cards initially. Loading more is an explicit action. Readers can find a specific card without scrolling through the entire deck.</p></details>
-    <a class="link" href="https://github.com/Karson421/arcanaverse-showcase">View source <span>↗</span></a>
+    <details><summary>How can search reach unseen cards?</summary><p>React filters all 78 names before it takes the first 18 matches. Reversing those steps would hide The Moon from search. Images load lazily and decode asynchronously.</p><a href="https://github.com/Karson421/arcanaverse-showcase/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/frontend/src/pages/GalleryPage/GalleryPage.jsx#L37-L105">Inspect implementation ↗</a></details>
+    <div class="actions"><a class="watch" href="assets/arcana.mp4" data-description="Search for Moon among 78 cards. The gallery narrows to one match. Open The Moon to read its meaning."><i aria-hidden="true">▶</i> Watch demo <small>0:08</small></a><a class="link" href="https://github.com/Karson421/arcanaverse-showcase">View source <span>↗</span></a></div>
   </div>
   <div class="showcase">
     <div class="screen">
@@ -81,11 +83,13 @@
   <div class="story">
     <small>03　 /　 Web</small>
     <h3>Pinkbook</h3>
-    <h4>A journal for readers and writers.</h4>
-    <p>Find a story by title or author. Join a discussion, then switch to your own writing space.</p>
+    <h4>Find a story worth reading.</h4>
+    <p>Search a community journal by title, writer or date. Reorder the results without losing the search.</p>
     <p class="stack">SvelteKit · Node.js · SQLite</p>
-    <details><summary>How do search and sorting work together?</summary><p>Search decides which stories match. Sorting changes their order. Keeping the two controls separate lets a reader find an author and then browse their latest work. A compact search bar stays within reach on scroll.</p></details>
-    <a class="link" href="https://github.com/Karson421/blog-showcase/tree/improve/journal-discovery">View source <span>↗</span></a>
+    <details><summary>How does the API build the query?</summary><p>SQLite receives the search text as a bound value. A fixed map translates sort options into column names, with publication date as the fallback. Readers can change the order while keeping the same matches.</p><a href="https://github.com/Karson421/blog-showcase/blob/e3ef4dba0ee570709f3eea6d4f05def1b9d1d0de/backend/src/data/article-dao.js#L26-L60">See the query ↗</a>
+      <p>An integration test sends an unknown sort field and checks that the API still returns the seeded articles.</p>
+      <a href="https://github.com/Karson421/blog-showcase/blob/e3ef4dba0ee570709f3eea6d4f05def1b9d1d0de/backend/test/showcase-flow.test.js#L86-L90">Read the test ↗</a></details>
+    <div class="actions"><a class="watch" href="assets/pinkbook.mp4" data-description="Search titles for “the”, then switch the order from publication date to title. The same stories appear in a different order."><i aria-hidden="true">▶</i> Watch demo <small>0:11</small></a><a class="link" href="https://github.com/Karson421/blog-showcase/tree/improve/journal-discovery">View source <span>↗</span></a></div>
   </div>
   <div class="showcase">
     <div class="screen">
@@ -105,5 +109,10 @@
 </main>
 <footer>Karson Sun <button id="motion" hidden type="button">Motion on</button> <a href="https://github.com/Karson421">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Project screenshots"><div class="panel"><img alt=""><div><button id="prev" aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button id="next" aria-label="Next screenshot">→</button><button aria-label="Close" id="close">×</button></div></div></dialog>
-<script type="module" src="site.js?v=4"></script>
+<dialog id="film" aria-labelledby="film-name">
+  <div><strong id="film-name"></strong><button aria-label="Close video">×</button></div>
+  <video controls playsinline preload="none" aria-describedby="film-text"></video>
+  <p id="film-text"></p>
+</dialog>
+<script type="module" src="site.js?v=6"></script>
 </body></html>

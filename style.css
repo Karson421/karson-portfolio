@@ -138,3 +138,25 @@ footer{font-size:12px}
   .shot img.phone{height:73%;max-width:21%}
   .showcase{min-width:0}
 }
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:22px}
+.actions .link{margin:0;font-size:14px;gap:5px}
+.watch{display:inline-flex;align-items:center;gap:9px;font-size:14px;letter-spacing:-.02em;padding:0 17px;height:44px;background:#1d1d1f;color:white;border-radius:30px;transition:background .22s}
+.watch:hover{background:#414145}
+.watch i{font:11px Arial}
+.watch small{color:#ddd;font-size:12px;font-variant-numeric:tabular-nums}
+details a{display:inline-block;margin-bottom:20px;text-decoration:underline;text-underline-offset:4px}
+#film{width:min(92vw,1100px);color:inherit}
+#film div{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 22px}
+#film button{width:44px;height:44px;font-size:26px}
+#film video{width:100%;max-height:66svh;aspect-ratio:1.6;background:#111;display:block}
+#film p{font-size:15px;line-height:1.5;color:#515157;padding:16px 22px 21px}
+.shot{grid-template:100% / 100%}
+@media(max-width:980px){.actions{margin-top:0}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) .shot img{translate:0 var(--depth,0px)}
+ body:not(.still) .shot img.phone{translate:0 calc(var(--depth,0px) * -.65)}
+ body:not(.still) .project h3,body:not(.still) .label h2,body:not(.still) .portrait .lead{translate:0 var(--rise,0px)}
+ body:not(.still) .screen{scale:var(--zoom,1)}
+ body:not(.still) #contact h2{translate:0 var(--rise,0px);scale:var(--zoom,1)}
+}
+@media(min-width:981px){.project:has(details[open]) .showcase{position:sticky;top:calc(var(--bar) + 3vh);align-self:start}}
