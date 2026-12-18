@@ -4,7 +4,7 @@
 <meta name="description" content="Karson Sun — full-stack developer open to roles in New Zealand. Selected work in mobile apps, AI and web development.">
 <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="assets/ks.svg"><title>Karson Sun · Selected Work</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <body id="top">
 
 <header>
@@ -29,7 +29,7 @@
   </div>
   <div class="portrait">
     <p class="lead">I’m Karson. I build software for the web and mobile, from the first tap to the API behind it.</p>
-    <p>I like working on the moments when an app has to wait. In <a href="#larder">Larder</a>, you can start cooking while the recipe photo is still generating. In <a href="#arcana">ArcanaVerse</a>, you can search the entire deck before all 78 illustrations load.</p>
+    <p>I build AI features around everyday decisions. In <a href="#larder">Larder</a>, a photo of what’s left in the fridge becomes a dinner plan. In <a href="#arcana">ArcanaVerse</a>, a personal question and three tarot cards shape a live reading.</p>
     <p>I’m looking for frontend and full-stack roles in New Zealand.</p>
     <a class="link" href="#work">Explore my work <span>↓</span></a>
   </div>
@@ -40,43 +40,51 @@
   <div class="story">
     <small>01　 /　 Mobile & web</small>
     <h3>Larder</h3>
-    <h4>From fridge photo to dinner plan.</h4>
-    <p>Generate a recipe, adjust it for the people at the table and send the ingredients to a shopping list.</p>
-    <p class="stack">React Native · Expo · ASP.NET Core · PostgreSQL</p>
-    <details><summary>What changes when portions change?</summary><p>The recipe keeps its original quantities. Each tap updates one serving count, bounded between 1 and 12. The display calculates each amount from the original value, so repeated changes don’t compound rounding errors.</p><a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/RecipeDetailScreen.tsx#L611-L659">See portion scaling ↗</a>
-      <p>AI images have a different constraint. Two requests for the same cover can arrive together. The API checks the cache inside a lock, before spending quota on a new image.</p>
-      <a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/backend/RecipeCovers.cs#L72-L91">See the cover API ↗</a></details>
-    <div class="actions"><a class="watch" href="assets/larder.mp4" data-description="Open Chicken à la King, change one portion to three, then return to two. The chicken quantity goes from 450 g to 1,350 g to 900 g."><i aria-hidden="true">▶</i> Watch demo <small>0:12</small></a><a class="link" href="https://github.com/Karson421/larder-showcase">View source <span>↗</span></a></div>
+    <h4>Cook what you have. Waste less.</h4>
+    <p>Snap a photo of your fridge. A vision language model suggests recipes using what’s on hand. Pick a dish and schedule it in the weekly planner before fresh ingredients go to waste.</p>
+    <p class="stack">React Native · Expo · ASP.NET Core · Vision AI</p>
+    <details><summary>How does a photo become a meal plan?</summary>
+      <p>The app sends the photo and cooking preferences together. It parses the model’s response into recipes with quantities and steps, so you can open a dish while its cover image is still being generated.</p>
+      <a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/AIModalScreen.tsx#L763-L826">See photo input and recipe parsing ↗</a>
+      <p>The planner uses the same recipe data. Pick a future time to add the meal to the cooking queue without retyping the ingredients.</p>
+      <a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/RecipeDetailScreen.tsx#L314-L325">See meal scheduling ↗</a></details>
+    <div class="actions"><a class="watch" href="assets/larder.mp4" data-description="An AI-generated sample fridge photo leads to a spinach, feta and tomato frittata. Open the recipe and schedule it for 6:30 pm. Generation time shortened."><i aria-hidden="true">▶</i> Watch demo <small>0:19</small></a><a class="link" href="https://github.com/Karson421/larder-showcase">View source <span>↗</span></a></div>
   </div>
   <div class="showcase">
     <div class="screen">
-      <a class="shot" href="assets/larder.jpg" data-caption="Browse the recipe catalogue and open the AI kitchen." aria-label="Enlarge Larder Discover" ><img loading="lazy" src="assets/larder.jpg" alt="Larder — Discover"><img class="phone" loading="lazy" src="assets/larder-mobile.jpg" alt="Larder on a phone"></a>
-      <a class="shot" href="assets/recipe.jpg" data-caption="Scale the ingredients and schedule a meal from one screen." aria-label="Enlarge Larder Recipe" hidden><img loading="lazy" src="assets/recipe.jpg" alt="Larder — Recipe"></a>
-      <a class="shot" href="assets/larder-mobile.jpg" data-caption="Browse the same collection in a compact, touch-friendly layout." aria-label="Enlarge Larder Mobile" hidden><img loading="lazy" src="assets/larder-mobile.jpg" alt="Larder — Mobile"></a>
+      <a class="shot" href="assets/larder.jpg" data-caption="Start with what’s already in the fridge." aria-label="Enlarge Larder Discover"><img loading="lazy" src="assets/larder.jpg" alt="Larder — Discover"><img class="phone" loading="lazy" src="assets/larder-mobile.jpg" alt="Larder on a phone"></a>
+      <a class="shot" href="assets/fridge.jpg" data-caption="A sample fridge photo and a request to use fresh ingredients first." aria-label="Enlarge Larder Photo" hidden><img loading="lazy" src="assets/fridge.jpg" alt="Larder — Photo"></a>
+      <a class="shot" href="assets/plan.jpg" data-caption="A spinach, feta and tomato frittata scheduled for 6:30 pm." aria-label="Enlarge Larder Plan" hidden><img loading="lazy" src="assets/plan.jpg" alt="Larder — Plan"></a>
+      <a class="shot" href="assets/larder-mobile.jpg" data-caption="Browse recipes on the go." aria-label="Enlarge Larder Mobile" hidden><img loading="lazy" src="assets/larder-mobile.jpg" alt="Larder — Mobile"></a>
       <span class="expand" aria-hidden="true">＋</span>
     </div>
-    <div class="strip"><div class="choices" role="group" aria-label="Larder screens"><button aria-pressed="true">Discover</button><button aria-pressed="false">Recipe</button><button aria-pressed="false">Mobile</button></div></div>
-    <p class="caption" aria-live="polite">Browse the recipe catalogue and open the AI kitchen.</p>
+    <div class="strip"><div class="choices" role="group" aria-label="Larder screens"><button aria-pressed="true">Discover</button><button aria-pressed="false">Photo</button><button aria-pressed="false">Plan</button><button aria-pressed="false">Mobile</button></div></div>
+    <p class="caption" aria-live="polite">Start with what’s already in the fridge.</p>
   </div>
 </article>
 <article id="arcana" class="project">
   <div class="story">
     <small>02　 /　 Web</small>
     <h3>ArcanaVerse</h3>
-    <h4>Find any card in a deck of 78.</h4>
-    <p>Only 18 cards appear at first. Search for The Moon and open its meaning without loading another page.</p>
-    <p class="stack">React · ASP.NET Core · Streaming AI</p>
-    <details><summary>How can search reach unseen cards?</summary><p>React filters all 78 names before it takes the first 18 matches. Reversing those steps would hide The Moon from search. Images load lazily and decode asynchronously.</p><a href="https://github.com/Karson421/arcanaverse-showcase/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/frontend/src/pages/GalleryPage/GalleryPage.jsx#L37-L105">Inspect implementation ↗</a></details>
-    <div class="actions"><a class="watch" href="assets/arcana.mp4" data-description="Search for Moon among 78 cards. The gallery narrows to one match. Open The Moon to read its meaning."><i aria-hidden="true">▶</i> Watch demo <small>0:08</small></a><a class="link" href="https://github.com/Karson421/arcanaverse-showcase">View source <span>↗</span></a></div>
+    <h4>One question. Three cards.</h4>
+    <p>Ask in your own words and draw three cards. A language model combines your question, the cards and available profile details to stream a personal tarot reading as you watch.</p>
+    <p class="stack">React · ASP.NET Core · Server-sent events</p>
+    <details><summary>What shapes the live reading?</summary>
+      <p>The API looks up the signed-in profile and resolves the selected card IDs to names. It combines those details with the exact wording of the question in one prompt.</p>
+      <a href="https://github.com/Karson421/arcanaverse-showcase/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/backend/Api/Services/Implementations/FortuneService.cs#L170-L245">See how the prompt is built ↗</a>
+      <p>As the model writes, ASP.NET Core flushes each piece over an open HTTP connection. React can display the first lines while the rest of the reading is still arriving.</p>
+      <a href="https://github.com/Karson421/arcanaverse-showcase/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/backend/Api/Controllers/V1/FortunesController.cs#L95-L138">Follow the response stream ↗</a></details>
+    <div class="actions"><a class="watch" href="assets/arcana.mp4" data-description="Ask how to feel at home in a new city, then draw three cards and watch the answer stream in. Waiting time shortened."><i aria-hidden="true">▶</i> Watch demo <small>0:24</small></a><a class="link" href="https://github.com/Karson421/arcanaverse-showcase">View source <span>↗</span></a></div>
   </div>
   <div class="showcase">
     <div class="screen">
-      <a class="shot" href="assets/arcana.jpg" data-caption="Search the whole deck or load the next set of illustrations." aria-label="Enlarge ArcanaVerse Card gallery" ><img loading="lazy" src="assets/arcana.jpg" alt="ArcanaVerse — Card gallery"></a>
-      <a class="shot" href="assets/fortune.jpg" data-caption="A compact daily reading keeps the first interaction short." aria-label="Enlarge ArcanaVerse Daily fortune" hidden><img loading="lazy" src="assets/fortune.jpg" alt="ArcanaVerse — Daily fortune"></a>
+      <a class="shot" href="assets/question.jpg" data-caption="“How can I feel more at home in a new city?”" aria-label="Enlarge ArcanaVerse Question"><img loading="lazy" src="assets/question.jpg" alt="ArcanaVerse — Question"></a>
+      <a class="shot" href="assets/draw.jpg" data-caption="Choose three cards to explore the question." aria-label="Enlarge ArcanaVerse Draw" hidden><img loading="lazy" src="assets/draw.jpg" alt="ArcanaVerse — Draw"></a>
+      <a class="shot" href="assets/reading.jpg" data-caption="The Sun connects a new city with a familiar morning ritual." aria-label="Enlarge ArcanaVerse Reading" hidden><img loading="lazy" src="assets/reading.jpg" alt="ArcanaVerse — Reading"></a>
       <span class="expand" aria-hidden="true">＋</span>
     </div>
-    <div class="strip"><div class="choices" role="group" aria-label="ArcanaVerse screens"><button aria-pressed="true">Card gallery</button><button aria-pressed="false">Daily fortune</button></div></div>
-    <p class="caption" aria-live="polite">Search the whole deck or load the next set of illustrations.</p>
+    <div class="strip"><div class="choices" role="group" aria-label="ArcanaVerse screens"><button aria-pressed="true">Question</button><button aria-pressed="false">Draw</button><button aria-pressed="false">Reading</button></div></div>
+    <p class="caption" aria-live="polite">“How can I feel more at home in a new city?”</p>
   </div>
 </article>
 <article id="pinkbook" class="project">
