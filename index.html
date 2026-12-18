@@ -4,12 +4,12 @@
 <meta name="description" content="Karson Sun — full-stack developer open to roles in New Zealand. Selected work in mobile apps, AI and web development.">
 <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="assets/ks.svg"><title>Karson Sun · Selected Work</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 <body id="top">
 
 <header>
 <a class="mark" href="#top" aria-label="Karson Sun home">KS</a>
-<nav><a href="#work">Work</a><a href="#about">About</a><a class="gh" href="https://github.com/Karson421">GitHub ↗</a><a href="#contact">Contact</a></nav>
+<nav><a href="#about">About</a><a href="#work">Work</a><a class="gh" href="https://github.com/Karson421">GitHub ↗</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 <div class="stage">
@@ -19,15 +19,91 @@
 <h1>Karson Sun</h1>
 <p>Full-stack developer</p>
 </div>
-<a href="#work" class="down" aria-label="View selected work"><svg width="24" height="32" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M12 3v25m-8-8 8 8 8-8" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<a href="#about" class="down" aria-label="About Karson"><svg width="24" height="32" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M12 3v25m-8-8 8 8 8-8" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </div>
 </div>
-<section id="work"><div class="label"><h2>Selected work <sup>03</sup></h2><span>2024 — 2025</span></div>
-<div class="projects"></div></section>
-<section id="about"><h2>About me</h2><div><p>I’m Karson. I like building the parts of an app that turn a good idea into something people can actually use.</p><p>For Larder, that means getting from a fridge photo to a shopping list. For Pinkbook, it means keeping search within reach as you scroll.</p><p>I work with React, React Native, SvelteKit and .NET. I’m open to frontend and full-stack roles in New Zealand.</p></div></section>
-<section id="contact"><h2>Let’s talk.</h2><div><a href="mailto:sunkarson@muse.ai">sunkarson@muse.ai ↗</a><button id="copy" aria-live="polite">Copy email</button></div></section>
+<section id="about">
+  <div class="about-intro">
+    <h2 class="eyebrow">About me</h2>
+    <div class="sculpture" aria-hidden="true"><svg viewBox="-200 -200 400 400"></svg></div>
+  </div>
+  <div class="portrait">
+    <p class="lead">I’m Karson. I build software for the web and mobile, from the first tap to the API behind it.</p>
+    <p>I like working on the moments when an app has to wait. In <a href="#larder">Larder</a>, you can start cooking while the recipe photo is still generating. In <a href="#arcana">ArcanaVerse</a>, you can search the entire deck before all 78 illustrations load.</p>
+    <p>I’m looking for frontend and full-stack roles in New Zealand.</p>
+    <a class="link" href="#work">Explore my work <span>↓</span></a>
+  </div>
+</section>
+<section id="work">
+  <div class="label"><h2>Selected work</h2><div class="index" aria-label="Jump to a project"><a href="#larder">Larder</a><a href="#arcana">ArcanaVerse</a><a href="#pinkbook">Pinkbook</a></div></div>
+<article id="larder" class="project">
+  <div class="story">
+    <small>01　 /　 Mobile & web</small>
+    <h3>Larder</h3>
+    <h4>Turn a fridge photo into a week of meals.</h4>
+    <p>Start with what’s in the fridge. Choose a recipe, adjust portions and send the ingredients to a shopping list.</p>
+    <p class="stack">React Native · Expo · ASP.NET Core · PostgreSQL</p>
+    <details><summary>Why show the recipe first?</summary><p>DeepSeek returns the instructions before Muse finishes the cover. Each card updates independently, so an image delay never blocks the cooking steps. The server reuses matching covers and limits paid requests.</p></details>
+    <a class="link" href="https://github.com/Karson421/larder-showcase">View source <span>↗</span></a>
+  </div>
+  <div class="showcase">
+    <div class="screen">
+      <a class="shot" href="assets/larder.jpg" data-caption="Browse the recipe catalogue and open the AI kitchen." aria-label="Enlarge Larder Discover" ><img loading="lazy" src="assets/larder.jpg" alt="Larder — Discover"><img class="phone" loading="lazy" src="assets/larder-mobile.jpg" alt="Larder on a phone"></a>
+      <a class="shot" href="assets/recipe.jpg" data-caption="Scale the ingredients and schedule a meal from one screen." aria-label="Enlarge Larder Recipe" hidden><img loading="lazy" src="assets/recipe.jpg" alt="Larder — Recipe"></a>
+      <a class="shot" href="assets/larder-mobile.jpg" data-caption="Browse the same collection in a compact, touch-friendly layout." aria-label="Enlarge Larder Mobile" hidden><img loading="lazy" src="assets/larder-mobile.jpg" alt="Larder — Mobile"></a>
+      <span class="expand" aria-hidden="true">＋</span>
+    </div>
+    <div class="strip"><div class="choices" role="group" aria-label="Larder screens"><button aria-pressed="true">Discover</button><button aria-pressed="false">Recipe</button><button aria-pressed="false">Mobile</button></div></div>
+    <p class="caption" aria-live="polite">Browse the recipe catalogue and open the AI kitchen.</p>
+  </div>
+</article>
+<article id="arcana" class="project">
+  <div class="story">
+    <small>02　 /　 Web</small>
+    <h3>ArcanaVerse</h3>
+    <h4>Explore a deck of 78 tarot cards.</h4>
+    <p>Look up a card, check a daily fortune or follow a guided reading as the text arrives.</p>
+    <p class="stack">React · ASP.NET Core · Streaming AI</p>
+    <details><summary>How does the gallery stay responsive?</summary><p>The gallery searches all 78 card names but renders 18 cards initially. Loading more is an explicit action. Readers can find a specific card without scrolling through the entire deck.</p></details>
+    <a class="link" href="https://github.com/Karson421/arcanaverse-showcase">View source <span>↗</span></a>
+  </div>
+  <div class="showcase">
+    <div class="screen">
+      <a class="shot" href="assets/arcana.jpg" data-caption="Search the whole deck or load the next set of illustrations." aria-label="Enlarge ArcanaVerse Card gallery" ><img loading="lazy" src="assets/arcana.jpg" alt="ArcanaVerse — Card gallery"></a>
+      <a class="shot" href="assets/fortune.jpg" data-caption="A compact daily reading keeps the first interaction short." aria-label="Enlarge ArcanaVerse Daily fortune" hidden><img loading="lazy" src="assets/fortune.jpg" alt="ArcanaVerse — Daily fortune"></a>
+      <span class="expand" aria-hidden="true">＋</span>
+    </div>
+    <div class="strip"><div class="choices" role="group" aria-label="ArcanaVerse screens"><button aria-pressed="true">Card gallery</button><button aria-pressed="false">Daily fortune</button></div></div>
+    <p class="caption" aria-live="polite">Search the whole deck or load the next set of illustrations.</p>
+  </div>
+</article>
+<article id="pinkbook" class="project">
+  <div class="story">
+    <small>03　 /　 Web</small>
+    <h3>Pinkbook</h3>
+    <h4>A journal for readers and writers.</h4>
+    <p>Find a story by title or author. Join a discussion, then switch to your own writing space.</p>
+    <p class="stack">SvelteKit · Node.js · SQLite</p>
+    <details><summary>How do search and sorting work together?</summary><p>Search decides which stories match. Sorting changes their order. Keeping the two controls separate lets a reader find an author and then browse their latest work. A compact search bar stays within reach on scroll.</p></details>
+    <a class="link" href="https://github.com/Karson421/blog-showcase/tree/improve/journal-discovery">View source <span>↗</span></a>
+  </div>
+  <div class="showcase">
+    <div class="screen">
+      <a class="shot" href="assets/pinkbook.jpg" data-caption="A featured story leads into the community feed." aria-label="Enlarge Pinkbook Explore" ><img loading="lazy" src="assets/pinkbook.jpg" alt="Pinkbook — Explore"></a>
+      <a class="shot" href="assets/stories.jpg" data-caption="Search, sort and manage posts in the writer’s own journal." aria-label="Enlarge Pinkbook Your stories" hidden><img loading="lazy" src="assets/stories.jpg" alt="Pinkbook — Your stories"></a>
+      <span class="expand" aria-hidden="true">＋</span>
+    </div>
+    <div class="strip"><div class="choices" role="group" aria-label="Pinkbook screens"><button aria-pressed="true">Explore</button><button aria-pressed="false">Your stories</button></div></div>
+    <p class="caption" aria-live="polite">A featured story leads into the community feed.</p>
+  </div>
+</article>
+<p class="credit">These projects began as university team work. Each repository documents its origins and subsequent changes.</p>
+</section>
+<section id="contact"><h2>Let’s talk.</h2><div><a id="email" href="mailto:sunkarson@gmail.com">sunkarson@gmail.com</a>
+<button hidden id="copy" aria-label="Copy email address"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+<p id="copy-status" role="status"></p></section>
 </main>
-<footer>Karson Sun <button id="motion" type="button">Motion on</button> <a href="https://github.com/Karson421">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
-<dialog aria-labelledby="project-title"><div class="panel"><button aria-label="Close" id="close">×</button><div class="gallery"><img alt=""><div class="views"></div></div><article></article></div></dialog>
-<script src="site.js"></script>
+<footer>Karson Sun <button id="motion" hidden type="button">Motion on</button> <a href="https://github.com/Karson421">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Project screenshots"><div class="panel"><img alt=""><div><button id="prev" aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button id="next" aria-label="Next screenshot">→</button><button aria-label="Close" id="close">×</button></div></div></dialog>
+<script type="module" src="site.js?v=4"></script>
 </body></html>

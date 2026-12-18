@@ -1,51 +1,71 @@
-const $=s=>document.querySelector(s);
-const projects=[
- ['Larder','larder','AI meal planning · Web & mobile','From a fridge photo to a grocery list. Explore recipes, adjust portions and plan dinners for the week.','React Native · Expo · ASP.NET Core · PostgreSQL','larder-showcase'],
- ['ArcanaVerse','arcana','Interactive tarot · Web','Find a card in a 78-card gallery, check a daily fortune and follow a guided reading as it unfolds.','React · ASP.NET Core · Streaming AI','arcanaverse-showcase'],
- ['Pinkbook','pinkbook','Community journal · Web','Discover essays, search by title or writer, and take part in the conversation.','SvelteKit · Node.js · SQLite','blog-showcase/tree/improve/journal-discovery']
-];
-
-const details = [
-  ['Discover','Recipe details','recipe','A recipe can be ready before its photograph. Larder shows the ingredients and steps first, then fills in the cover as it arrives. Matching dishes reuse a cached image.'],
-  ['Card gallery','Daily fortune','fortune','A full tarot deck has 78 cards. The gallery starts with 18 and lets readers search the whole deck without loading every illustration at once.'],
-  ['Explore','Your stories','stories','Readers can search by title or author and choose how to sort the results separately. The search bar shrinks as they scroll, keeping those controls nearby.']
-];
-const dialog = $('dialog');
-projects.forEach(([name,id,type,desc,stack,repo],index)=>{
-  const card=document.createElement('button');
-  card.className=id;
-  card.setAttribute('aria-haspopup','dialog');
-  const phone=index===0?'<img class="phone" alt="Larder on mobile" src="assets/larder-mobile.jpg">':'';
-  card.innerHTML='<div class="frame"><img class="desktop" loading="lazy" src="assets/'+id+'.jpg" alt="'+name+' interface">'+phone+'</div><div class="meta"><div><h3>'+name+'</h3><span>'+type+'</span></div><strong aria-hidden="true">↗</strong></div>';
-  card.onclick=()=>{
-    const [first,second,alt,note]=details[index];
-    const views=$('.views');
-    views.replaceChildren();
-    function show(i){
-      $('dialog img').src='assets/'+(i?alt:id)+'.jpg';
-      $('dialog img').alt=name+' — '+[first,second][i];
-      [...views.children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+const $=selector=>document.querySelector(selector);
+const dialog=$('dialog');
+let step;
+function swipe(target,move){
+  let start;
+  target.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  target.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);
+    start=null;
+  });
+}
+for(const project of document.querySelectorAll('.project')){
+  const shots=[...project.querySelectorAll('.shot')];
+  const buttons=[...project.querySelectorAll('.choices button')];
+  let current=0;
+  function select(index){
+    current=(index+shots.length)%shots.length;
+    const shot=shots[current],image=shot.querySelector('img');
+    shots.forEach((el,i)=>el.hidden=i!==current);
+    buttons.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===current)));
+    project.querySelector('.caption').textContent=shot.dataset.caption;
+    if(dialog.open){
+      $('dialog img').src=image.src;
+      $('dialog img').alt=image.alt;
+      $('dialog span').textContent=image.alt;
     }
-    [first,second].forEach((label,i)=>{
-      const button=document.createElement('button');
-      button.textContent=label;
-      button.onclick=()=>show(i);
-      views.append(button);
-    });
-    show(0);
-    $('article').innerHTML='<small>UNIVERSITY TEAM PROJECT　/　SHOWCASE</small><h2 id="project-title">'+name+'</h2><p>'+desc+'</p><h3>Design decision</h3><p>'+note+'</p><p class="stack">'+stack+'</p><a href="https://github.com/Karson421/'+repo+'">View source on GitHub ↗</a>';
+  }
+  const move=delta=>select(current+delta);
+  buttons.forEach((el,i)=>el.onclick=()=>select(i));
+  shots.forEach((el,i)=>el.onclick=e=>{
+    if(!dialog.showModal||e.metaKey||e.ctrlKey)return;
+    e.preventDefault();
+    step=move;
     dialog.showModal();
-    dialog.scrollTop=0;
-  };
-  $('.projects').append(card);
-});
+    select(i);
+    dialog.onclose=()=>shots[current].focus({preventScroll:true});
+  });
+  swipe(project.querySelector('.screen'),move);
+  project.querySelector('.strip').classList.add('ready');
+}
+$('#prev').onclick=()=>step(-1);
+$('#next').onclick=()=>step(1);
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-$('#copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText('sunkarson@muse.ai');$('#copy').textContent='Copied ✓'}
-  catch{$('#copy').textContent='Select the address to copy'}
-  setTimeout(()=>$('#copy').textContent='Copy email',2300);
+dialog.onkeydown=e=>{
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
 };
+swipe(dialog,delta=>step(delta));
+$('#copy').hidden=false;
+let copyTimer;
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('#email').textContent);$('#copy-status').textContent='Email copied'}
+  catch{$('#copy-status').textContent='Select the address to copy it.'}
+  clearTimeout(copyTimer);
+  copyTimer=setTimeout(()=>$('#copy-status').textContent='',2400);
+};
+const lines=$('.sculpture svg');
+for(let i=0;i<34;i++){
+  const el=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  el.setAttribute('rx',155-i*1.4);
+  el.setAttribute('ry',55+i*1.6);
+  el.setAttribute('transform','rotate('+i*4.7+') translate('+i*.95+' 0)');
+  el.style.setProperty('--tone','hsl('+(210+i*6)+' 88% 53%)');
+  lines.append(el);
+}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const fine=matchMedia('(pointer:fine)');
 let preference=false;
@@ -61,7 +81,7 @@ function sync(){
   if(!loaded && !window.still && fine.matches){
     loaded=true;
     const script=document.createElement('script');
-    script.src='fluid.js';script.type='module';
+    script.src='fluid.js?v=4';script.type='module';
     document.head.append(script);
   }
 }
@@ -102,6 +122,7 @@ function renderScroll(){
   bio.style.opacity=cue.style.opacity=intro;
   bio.style.transform='translateY('+(-18*(1-intro))+'px)';
   cue.style.visibility=intro<.05?'hidden':'visible';
+  if(!window.still && offset<height*2.6)lines.style.transform='rotate('+((offset/height-1.25)*39)+'deg)';
   hero.style.setProperty('--ink',window.still?0:1-ease(offset/(height*.52)));
   header.classList.toggle('docked',dock);
 }
@@ -110,6 +131,18 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',measure);
+addEventListener('pageshow',measure);
+const links=[...document.querySelectorAll('nav a[href^="#"]')];
+const sections=links.map(link=>$(link.hash));
+function highlight(){
+  const active=sections.filter(s=>s.getBoundingClientRect().top<=innerHeight*.43 || (s.id==='contact' && scrollY+innerHeight>=document.documentElement.scrollHeight-3)).pop();
+  links.forEach((link,i)=>{
+    if(sections[i]===active)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll',highlight,{passive:true});
+highlight();
 document.fonts.ready.then(measure);
 reduced.onchange=fine.onchange=sync;
 sync();
