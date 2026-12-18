@@ -161,3 +161,52 @@ details a{display:inline-block;margin-bottom:20px;text-decoration:underline;text
 }
 @media(min-width:981px){.project:has(details[open]) .showcase{position:sticky;top:calc(var(--bar) + 3vh);align-self:start}}
 @media(max-width:450px){#larder .choices button{padding-inline:clamp(7px,2.6vw,12px)}}
+.mark,h1{font-weight:455;letter-spacing:-.059em}
+.mark{visibility:hidden}
+#about{grid-template-columns:39% 1fr;gap:10%;padding:clamp(62px,8vw,128px) 0}
+.about-intro{position:relative;display:block;align-self:center}
+.photo{margin:0;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.photo figcaption{position:absolute;inset:auto 0 0;padding:52px 20px 19px;background:linear-gradient(transparent,#0009);color:white;font-size:13px;display:flex;justify-content:space-between}
+.sculpture{position:absolute;width:31%;aspect-ratio:1;right:-12%;top:-9%;margin:0;mix-blend-mode:multiply}
+.sculpture svg{stroke-width:1.65}
+.portrait .eyebrow{margin-bottom:25px;font-size:15px;letter-spacing:-.02em}
+.portrait .lead{font-weight:455;font-size:clamp(36px,3.85vw,66px)}
+.reel{margin-left:26px}
+#film .queue{border-top:1px solid #ddd;padding:4px 18px}
+#film .queue button{width:auto;font-size:14px}
+#film .queue button:disabled{opacity:.35}
+.label{gap:24px}
+.index{order:1;margin-left:auto}
+#view{order:2;min-height:42px;font-size:14px;border:1px solid #ccc;border-radius:30px;padding:0 16px}
+#view:hover,#view[aria-pressed=true]{background:#181818;color:white}
+.case{display:none}
+.compact .project{grid-template-columns:1fr 2.1fr 1.25fr;gap:4%;padding:26px 0}
+.compact .story{display:contents}
+.compact .project .showcase{grid-column:1;grid-row:1/4;position:static;align-self:center}
+.compact .story h3,.compact .story h4{grid-column:2;grid-row:auto;margin:0}
+.compact .story h3{font-size:clamp(28px,3vw,46px);align-self:end}
+.compact .story h4{font-size:17px;color:#636367;align-self:start}
+.compact .story .stack{grid-column:2;grid-row:3;margin:0}
+.compact .case{display:block;grid-column:3;grid-row:1/4;text-align:right;min-height:44px}
+.compact .case:hover{text-decoration:underline}
+.compact :is(.actions,.strip.ready,.caption,.story>small,.story>p:not(.stack),details){display:none}
+@media(max-width:980px){
+.label{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.index{order:3;width:100%;margin:0}
+.compact .project{gap:10px;grid-template-columns:1fr 2fr}
+.compact .case{grid-column:2;grid-row:3;text-align:left;font-size:14px}
+.compact .story .stack{display:none}
+}
+@media(max-width:760px){
+.about-intro{width:89%;max-width:420px;margin-bottom:32px}
+.photo figcaption{font-size:12px;padding:48px 12px 12px}
+.portrait .eyebrow{margin-bottom:14px}
+.reel{margin-left:16px}
+#view{font-size:12px;padding:0 11px}
+.label h2{font-size:9vw}
+.compact .project .screen{aspect-ratio:1}
+.compact .story h4{font-size:14px}
+}
+@media(max-width:365px){.reel{display:flex;margin:0}.mark{font-size:16px}nav{gap:10px}}
+.compact .project{row-gap:10px}.compact .story .stack{align-self:start}.compact .story h4{align-self:center}.compact .project .showcase{width:100%}

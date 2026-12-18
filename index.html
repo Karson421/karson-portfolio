@@ -4,11 +4,11 @@
 <meta name="description" content="Karson Sun — full-stack developer open to roles in New Zealand. Selected work in mobile apps, AI and web development.">
 <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="assets/ks.svg"><title>Karson Sun · Selected Work</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=11">
 <body id="top">
 
 <header>
-<a class="mark" href="#top" aria-label="Karson Sun home">KS</a>
+<a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
 <nav><a href="#about">About</a><a href="#work">Work</a><a class="gh" href="https://github.com/Karson421">GitHub ↗</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
@@ -24,18 +24,20 @@
 </div>
 <section id="about">
   <div class="about-intro">
-    <h2 class="eyebrow">About me</h2>
+    <figure class="photo"><img src="assets/karson.png" width="1448" height="2172" alt="Karson Sun in afternoon sunlight"><figcaption>Karson Sun <span>New Zealand · <time id="localtime"></time></span></figcaption></figure>
     <div class="sculpture" aria-hidden="true"><svg viewBox="-200 -200 400 400"></svg></div>
   </div>
   <div class="portrait">
-    <p class="lead">I’m Karson. I build software for the web and mobile, from the first tap to the API behind it.</p>
-    <p>I build AI features around everyday decisions. In <a href="#larder">Larder</a>, a photo of what’s left in the fridge becomes a dinner plan. In <a href="#arcana">ArcanaVerse</a>, a personal question and three tarot cards shape a live reading.</p>
+    <h2 class="eyebrow">About me</h2>
+    <p class="lead">I’m Karson. I build web and mobile apps around everyday decisions.</p>
+    <p>In <a href="#larder">Larder</a>, a photo of what’s left in the fridge becomes a dinner plan. In <a href="#arcana">ArcanaVerse</a>, a personal question and three tarot cards shape a live reading.</p>
     <p>I’m looking for frontend and full-stack roles in New Zealand.</p>
     <a class="link" href="#work">Explore my work <span>↓</span></a>
+    <a class="link reel" href="assets/larder.mp4?v=2" hidden>Play all demos <span>↗</span></a>
   </div>
 </section>
 <section id="work">
-  <div class="label"><h2>Selected work</h2><div class="index" aria-label="Jump to a project"><a href="#larder">Larder</a><a href="#arcana">ArcanaVerse</a><a href="#pinkbook">Pinkbook</a></div></div>
+  <div class="label"><h2>Selected work</h2><button id="view" hidden aria-pressed="false">Index view</button><div class="index" aria-label="Jump to a project"><a href="#larder">Larder</a><a href="#arcana">ArcanaVerse</a><a href="#pinkbook">Pinkbook</a></div></div>
 <article id="larder" class="project">
   <div class="story">
     <small>01　 /　 Mobile & web</small>
@@ -48,13 +50,13 @@
       <a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/AIModalScreen.tsx#L763-L826">See photo input and recipe parsing ↗</a>
       <p>The planner uses the same recipe data. Pick a future time to add the meal to the cooking queue without retyping the ingredients.</p>
       <a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/RecipeDetailScreen.tsx#L314-L325">See meal scheduling ↗</a></details>
-    <div class="actions"><a class="watch" href="assets/larder.mp4" data-description="An AI-generated sample fridge photo leads to a spinach, feta and tomato frittata. Open the recipe and schedule it for 6:30 pm. Generation time shortened."><i aria-hidden="true">▶</i> Watch demo <small>0:19</small></a><a class="link" href="https://github.com/Karson421/larder-showcase">View source <span>↗</span></a></div>
+    <div class="actions"><a class="watch" href="assets/larder.mp4?v=2" data-description="An AI-generated sample fridge photo leads to a spinach, feta and tomato egg skillet. Open the recipe and schedule it for 6:30 pm. Generation time shortened."><i aria-hidden="true">▶</i> Watch demo <small>0:23</small></a><a class="link" href="https://github.com/Karson421/larder-showcase">View source <span>↗</span></a></div>
   </div>
   <div class="showcase">
     <div class="screen">
       <a class="shot" href="assets/larder.jpg" data-caption="Start with what’s already in the fridge." aria-label="Enlarge Larder Discover"><img loading="lazy" src="assets/larder.jpg" alt="Larder — Discover"><img class="phone" loading="lazy" src="assets/larder-mobile.jpg" alt="Larder on a phone"></a>
       <a class="shot" href="assets/fridge.jpg" data-caption="A sample fridge photo and a request to use fresh ingredients first." aria-label="Enlarge Larder Photo" hidden><img loading="lazy" src="assets/fridge.jpg" alt="Larder — Photo"></a>
-      <a class="shot" href="assets/plan.jpg" data-caption="A spinach, feta and tomato frittata scheduled for 6:30 pm." aria-label="Enlarge Larder Plan" hidden><img loading="lazy" src="assets/plan.jpg" alt="Larder — Plan"></a>
+      <a class="shot" href="assets/plan.jpg?v=2" data-caption="A spinach, feta and tomato egg skillet scheduled for 6:30 pm." aria-label="Enlarge Larder Plan" hidden><img loading="lazy" src="assets/plan.jpg?v=2" alt="Larder — Plan"></a>
       <a class="shot" href="assets/larder-mobile.jpg" data-caption="Browse recipes on the go." aria-label="Enlarge Larder Mobile" hidden><img loading="lazy" src="assets/larder-mobile.jpg" alt="Larder — Mobile"></a>
       <span class="expand" aria-hidden="true">＋</span>
     </div>
@@ -120,7 +122,7 @@
 <dialog id="film" aria-labelledby="film-name">
   <div><strong id="film-name"></strong><button aria-label="Close video">×</button></div>
   <video controls playsinline preload="none" aria-describedby="film-text"></video>
-  <p id="film-text"></p>
+  <p id="film-text"></p><div class="queue" hidden><button id="lastFilm">← Previous</button><span></span><button id="nextFilm">Next →</button></div>
 </dialog>
-<script type="module" src="site.js?v=6"></script>
+<script type="module" src="site.js?v=11"></script>
 </body></html>

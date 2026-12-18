@@ -98,11 +98,11 @@ let geometry, scheduled=false;
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function measure(){
   title.style.transform='none';
-  mark.textContent='Karson Sun';
+
   const from=title.getBoundingClientRect(), to=mark.getBoundingClientRect();
   geometry={
     x:to.left-from.left, y:to.top-from.top+hero.getBoundingClientRect().top,
-    ratio:to.width/from.width, height:hero.offsetHeight,
+    ratio:parseFloat(getComputedStyle(mark).fontSize)/parseFloat(getComputedStyle(title).fontSize), height:hero.offsetHeight,
     hold:stage.offsetHeight-hero.offsetHeight
   };
   renderScroll();
@@ -117,13 +117,12 @@ function renderScroll(){
   const scale=1-(1-ratio)*p;
   title.style.transform='translate3d('+(x*p)+'px,'+(y*p+Math.max(0,offset-hold))+'px,0) scale('+scale+')';
   title.style.opacity=dock?'0':'1';
-  const label=dock?'Karson Sun':'KS';
-  if(mark.textContent!==label)mark.textContent=label;
-  mark.style.opacity=dock?'1':String(1-ease(p*3));
+  mark.style.visibility=dock?'visible':'hidden';
   bio.style.opacity=cue.style.opacity=intro;
   bio.style.transform='translateY('+(-18*(1-intro))+'px)';
   cue.style.visibility=intro<.05?'hidden':'visible';
   if(!window.still && offset<height*2.6)lines.style.transform='rotate('+((offset/height-1.25)*39)+'deg)';
+  $('.photo img').style.transform=window.still?'none':'translateY('+((ease((offset/height-.35)/1.65)-.5)*8)+'%) scale(1.1)';
   hero.style.setProperty('--ink',window.still?0:1-ease(offset/(height*.52)));
   header.classList.toggle('docked',dock);
   paintScenes();
@@ -151,17 +150,33 @@ sync();
 
 // Video downloads start only after a visitor chooses a walkthrough.
 const film=$('#film'), video=$('#film video');
-for(const link of document.querySelectorAll('.watch')){
-  link.onclick=e=>{
-    if(!film.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    e.preventDefault();
-    $('#film-name').textContent=link.closest('article').querySelector('h3').textContent+' · Demo';
-    $('#film-text').textContent=link.dataset.description;
-    video.src=link.href;
-    film.showModal();
-    video.play().catch(()=>{}); // Native controls remain available if playback is blocked.
-  };
+const demos=[...document.querySelectorAll('.watch')];
+const reel=$('.reel'),queue=$('.queue');
+let playing=0;
+function playDemo(index,playlist){
+  playing=index;
+  const link=demos[index];
+  $('#film-name').textContent=link.closest('article').querySelector('h3').textContent+' · Demo';
+  $('#film-text').textContent=link.dataset.description;
+  queue.hidden=!playlist;
+  $('.queue span').textContent=(index+1)+' / '+demos.length;
+  $('#lastFilm').disabled=index===0;
+  $('#nextFilm').textContent=index===demos.length-1?'Finish':'Next →';
+  video.src=link.href;
+  if(!film.open)film.showModal();
+  video.play().catch(()=>{});
 }
+if(film.showModal){
+  reel.hidden=false;
+  [...demos,reel].forEach((link,i)=>link.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    playDemo(i%demos.length,link===reel);
+  });
+}
+$('#lastFilm').onclick=()=>playDemo(playing-1,true);
+$('#nextFilm').onclick=()=>playing===demos.length-1?film.close():playDemo(playing+1,true);
+video.onended=()=>{if(film.open&&!queue.hidden&&playing<demos.length-1)playDemo(playing+1,true)};
 $('#film button').onclick=()=>film.close();
 film.onclick=e=>{if(e.target===film)film.close()};
 film.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
@@ -180,4 +195,30 @@ function paintScenes(){
     scene.style.setProperty('--depth',(travel*Math.min(innerWidth*.025,24))+'px');
     scene.style.setProperty('--zoom',1-.065*entry);
   });
+}
+
+const nzTime=new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',hour:'2-digit',minute:'2-digit',hour12:false});
+function clock(){ $('#localtime').textContent=nzTime.format(new Date()) }
+clock();
+setInterval(clock,30000);
+const view=$('#view'), work=$('#work');
+function setIndex(enabled){
+  work.classList.toggle('compact',enabled);
+  view.setAttribute('aria-pressed',String(enabled));
+  view.textContent=enabled?'Gallery view':'Index view';
+  onScroll();
+}
+view.hidden=false;
+view.onclick=()=>{setIndex(!work.classList.contains('compact'));work.scrollIntoView()};
+for(const project of document.querySelectorAll('.project')){
+  const button=document.createElement('button');
+  button.className='case';
+  button.textContent='Open project ↘';
+  button.onclick=()=>{
+    setIndex(false);
+    project.tabIndex=-1;
+    project.focus({preventScroll:true});
+    project.scrollIntoView();
+  };
+  project.querySelector('.story').append(button);
 }
