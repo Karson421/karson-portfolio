@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ArcanaVerse · Karson Sun</title
+  ><link rel="stylesheet" href="../../style.css?v=12" /><link
+    rel="stylesheet"
+    href="../../edition.css?v=5"
+  />
+  <body class="study arcana">
+    <header class="docked">
+      <a href="../../">Karson Sun.</a><a href="../../#arcana">← Selected work</a>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="case-intro">
+          <small>Case study　 /　 02</small>
+          <h1>ArcanaVerse</h1>
+          <p>Streaming a three-card reading</p>
+          <p class="stack">React · ASP.NET Core · Server-sent events</p>
+          <div class="study-actions">
+            <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
+            ><a class="link" href="https://github.com/Karson421/arcanaverse-showcase"
+              >View source <span>↗</span></a
+            >
+          </div>
+          <a class="read-on" href="#role">My contribution ↓</a>
+        </div>
+        <article class="project" id="arcana">
+          <div class="showcase">
+            <div class="screen">
+              <a
+                class="shot"
+                href="../../assets/question.jpg"
+                data-caption="“How can I feel more at home in a new city?”"
+                aria-label="Enlarge ArcanaVerse Question"
+                ><img loading="lazy" src="../../assets/question.jpg" alt="ArcanaVerse — Question"
+              /></a>
+              <a
+                class="shot"
+                href="../../assets/draw.jpg"
+                data-caption="Choose three cards to explore the question."
+                aria-label="Enlarge ArcanaVerse Draw"
+                hidden
+                ><img loading="lazy" src="../../assets/draw.jpg" alt="ArcanaVerse — Draw"
+              /></a>
+              <a
+                class="shot"
+                href="../../assets/reading.jpg"
+                data-caption="The Sun connects a new city with a familiar morning ritual."
+                aria-label="Enlarge ArcanaVerse Reading"
+                hidden
+                ><img loading="lazy" src="../../assets/reading.jpg" alt="ArcanaVerse — Reading"
+              /></a>
+              <span class="expand" aria-hidden="true">＋</span>
+            </div>
+            <div class="strip">
+              <div class="choices" role="group" aria-label="ArcanaVerse screens">
+                <button aria-pressed="true">Question</button><button aria-pressed="false">Draw</button
+                ><button aria-pressed="false">Reading</button>
+              </div>
+            </div>
+            <p class="caption" aria-live="polite">“How can I feel more at home in a new city?”</p>
+          </div>
+        </article>
+      </section>
+      <section class="chapter" id="role">
+        <h2>My part</h2>
+        <div>
+          <p>
+            I worked on selecting cards and displaying readings. In the showcase I also fixed a streaming
+            bug that could leave the reading almost empty.
+          </p>
+          <small>University team project · Portfolio edition</small>
+        </div>
+      </section>
+      <section class="chapter flow">
+        <h2>How it works</h2>
+        <div class="nodes">
+          <button aria-pressed="true" data-node="0"><small>01</small>Question</button
+          ><button aria-pressed="false" data-node="1"><small>02</small>Context</button
+          ><button aria-pressed="false" data-node="2"><small>03</small>Event stream</button
+          ><button aria-pressed="false" data-node="3"><small>04</small>Reading</button>
+        </div>
+        <div class="explain" aria-live="polite">
+          <p>
+            A reader asks in their own words or chooses a theme, then selects three cards. The
+            interactive spread on the portfolio is a local sample.
+          </p>
+          <p hidden>
+            The API looks up the signed-in profile and resolves card IDs into names. Available profile
+            details, the question and the cards form the prompt.
+          </p>
+          <p hidden>
+            The .NET API sends an event for each piece of text. The showcase fix wraps multiline content
+            in JSON so paragraph breaks survive transport.
+          </p>
+          <p hidden>
+            A React hook buffers partial events and accumulates the answer before saving it. The reader
+            can start reading before generation finishes.
+          </p>
+        </div>
+      </section>
+      <section class="chapter">
+        <h2>Engineering</h2>
+        <div>
+          <p>
+            One card name appeared and then the reading stopped. The connection was healthy. The parser
+            was losing multiline text and the completion callback could save stale state.
+          </p>
+          <details>
+            <summary>What shapes the live reading?</summary>
+            <p>
+              The API looks up the signed-in profile and resolves the selected card IDs to names. It
+              combines those details with the exact wording of the question in one prompt.
+            </p>
+            <a
+              href="https://github.com/Karson421/arcanaverse-showcase/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/backend/Api/Services/Implementations/FortuneService.cs#L170-L245"
+              >See how the prompt is built ↗</a
+            >
+            <p>
+              As the model writes, ASP.NET Core flushes each piece over an open HTTP connection. React
+              can display the first lines while the rest of the reading is still arriving.
+            </p>
+            <a
+              href="https://github.com/Karson421/arcanaverse-showcase/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/backend/Api/Controllers/V1/FortunesController.cs#L95-L138"
+              >Follow the response stream ↗</a
+            >
+          </details>
+          <h3>Verification</h3>
+          <p>
+            Two regression tests split legacy Markdown and JSON events one byte at a time, including an
+            accented character. Both check the displayed text and the saved answer.
+          </p>
+        </div>
+      </section>
+
+      <section class="walk">
+        <details>
+          <summary>Recorded walkthrough</summary>
+          <video
+            playsinline
+            controls
+            preload="none"
+            poster="../../assets/question.jpg"
+            src="../../assets/arcana.mp4"
+            aria-label="ArcanaVerse walkthrough"
+          ></video>
+          <p class="caption">
+            Ask how to feel at home in a new city, then draw three cards and watch the answer stream in.
+            Waiting time shortened.
+          </p>
+        </details>
+      </section>
+      <footer><a href="../../#work">All work</a><a href="../pinkbook/">Next · Pinkbook ↗</a></footer>
+    </main>
+    <dialog aria-label="Project screenshots">
+      <div class="panel">
+        <img alt="" />
+        <div>
+          <button id="prev" aria-label="Previous screenshot">←</button><span aria-live="polite"></span
+          ><button id="next" aria-label="Next screenshot">→</button
+          ><button aria-label="Close" id="close">×</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="../../gallery.js?v=5"></script>
+    <script>
+      const nodes = document.querySelectorAll('[data-node]');
+      nodes.forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            nodes.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+            document.querySelectorAll('.explain p').forEach((p, j) => (p.hidden = i !== j));
+          }),
+      );
+    </script>
+  </body>
+</html>

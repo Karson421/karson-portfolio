@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Larder · Karson Sun</title
+  ><link rel="stylesheet" href="../../style.css?v=12" /><link
+    rel="stylesheet"
+    href="../../edition.css?v=5"
+  />
+  <body class="study larder">
+    <header class="docked">
+      <a href="../../">Karson Sun.</a><a href="../../#larder">← Selected work</a>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="case-intro">
+          <small>Case study　 /　 01</small>
+          <h1>Larder</h1>
+          <p>Turning a fridge photo into a meal plan</p>
+          <p class="stack">React Native · Expo · ASP.NET Core · Vision AI</p>
+          <div class="study-actions">
+            <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
+            ><a class="link" href="https://github.com/Karson421/larder-showcase"
+              >View source <span>↗</span></a
+            >
+          </div>
+          <a class="read-on" href="#role">My contribution ↓</a>
+        </div>
+        <article class="project" id="larder">
+          <div class="showcase">
+            <div class="screen">
+              <a
+                class="shot"
+                href="../../assets/larder.jpg"
+                data-caption="Start with what’s already in the fridge."
+                aria-label="Enlarge Larder Discover"
+                ><img loading="lazy" src="../../assets/larder.jpg" alt="Larder — Discover" /><img
+                  class="phone"
+                  loading="lazy"
+                  src="../../assets/larder-mobile.jpg"
+                  alt="Larder on a phone"
+              /></a>
+              <a
+                class="shot"
+                href="../../assets/fridge.jpg"
+                data-caption="A sample fridge photo and a request to use fresh ingredients first."
+                aria-label="Enlarge Larder Photo"
+                hidden
+                ><img loading="lazy" src="../../assets/fridge.jpg" alt="Larder — Photo"
+              /></a>
+              <a
+                class="shot"
+                href="../../assets/plan.jpg?v=2"
+                data-caption="A spinach, feta and tomato egg skillet scheduled for 6:30 pm."
+                aria-label="Enlarge Larder Plan"
+                hidden
+                ><img loading="lazy" src="../../assets/plan.jpg?v=2" alt="Larder — Plan"
+              /></a>
+              <a
+                class="shot"
+                href="../../assets/larder-mobile.jpg"
+                data-caption="Browse recipes on the go."
+                aria-label="Enlarge Larder Mobile"
+                hidden
+                ><img loading="lazy" src="../../assets/larder-mobile.jpg" alt="Larder — Mobile"
+              /></a>
+              <span class="expand" aria-hidden="true">＋</span>
+            </div>
+            <div class="strip">
+              <div class="choices" role="group" aria-label="Larder screens">
+                <button aria-pressed="true">Discover</button><button aria-pressed="false">Photo</button
+                ><button aria-pressed="false">Plan</button><button aria-pressed="false">Mobile</button>
+              </div>
+            </div>
+            <p class="caption" aria-live="polite">Start with what’s already in the fridge.</p>
+          </div>
+        </article>
+      </section>
+      <section class="chapter" id="role">
+        <h2>My part</h2>
+        <div>
+          <p>
+            I integrated image recognition for fridge photos and worked on Google sign-in, profile flows
+            and multilingual recipe content in a four-person React and .NET team. I reproduced bugs and
+            verified fixes before demonstrations.
+          </p>
+          <small>University team project · Portfolio edition</small>
+        </div>
+      </section>
+      <section class="chapter flow">
+        <h2>How it works</h2>
+        <div class="nodes">
+          <button aria-pressed="true" data-node="0"><small>01</small>Fridge photo</button
+          ><button aria-pressed="false" data-node="1"><small>02</small>Recipe API</button
+          ><button aria-pressed="false" data-node="2"><small>03</small>Cover image</button
+          ><button aria-pressed="false" data-node="3"><small>04</small>Weekly plan</button>
+        </div>
+        <div class="explain" aria-live="polite">
+          <p>
+            The mobile and web clients accept a photo and cooking preferences together. The walkthrough
+            uses an AI-generated sample fridge photo.
+          </p>
+          <p hidden>
+            The ASP.NET Core endpoint checks request size, chooses a model configuration and streams the
+            response. The client parses ingredients and steps.
+          </p>
+          <p hidden>
+            Recipe cards render before their illustrations. The server reuses matching covers and limits
+            paid attempts in public mode.
+          </p>
+          <p hidden>
+            A recipe and a future time enter the cooking queue. The steps remain accessible even when
+            image generation is unavailable.
+          </p>
+        </div>
+      </section>
+      <section class="chapter">
+        <h2>Engineering</h2>
+        <div>
+          <p>
+            Timing matters more than a perfect first frame. Making the recipe usable before the cover
+            arrives lets someone start cooking on a slow connection.
+          </p>
+          <details>
+            <summary>How does a photo become a meal plan?</summary>
+            <p>
+              The app sends the photo and cooking preferences together. It parses the model’s response
+              into recipes with quantities and steps, so you can open a dish while its cover image is
+              still being generated.
+            </p>
+            <a
+              href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/AIModalScreen.tsx#L763-L826"
+              >See photo input and recipe parsing ↗</a
+            >
+            <p>
+              The planner uses the same recipe data. Pick a future time to add the meal to the cooking
+              queue without retyping the ingredients.
+            </p>
+            <a
+              href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/RecipeDetailScreen.tsx#L314-L325"
+              >See meal scheduling ↗</a
+            >
+          </details>
+          <h3>Verification</h3>
+          <p>
+            The walkthrough checks the path from a photo to a scheduled dish. A separate quota check
+            reproduced a 429 response for cover requests without blocking the recipe.
+          </p>
+        </div>
+      </section>
+
+      <section class="walk">
+        <details>
+          <summary>Recorded walkthrough</summary>
+          <video
+            playsinline
+            controls
+            preload="none"
+            poster="../../assets/larder.jpg"
+            src="../../assets/larder.mp4?v=2"
+            aria-label="Larder walkthrough"
+          ></video>
+          <p class="caption">
+            An AI-generated sample fridge photo leads to a spinach, feta and tomato egg skillet. Open the
+            recipe and schedule it for 6:30 pm. Generation time shortened.
+          </p>
+        </details>
+      </section>
+      <footer>
+        <a href="../../#work">All work</a><a href="../arcanaverse/">Next · ArcanaVerse ↗</a>
+      </footer>
+    </main>
+    <dialog aria-label="Project screenshots">
+      <div class="panel">
+        <img alt="" />
+        <div>
+          <button id="prev" aria-label="Previous screenshot">←</button><span aria-live="polite"></span
+          ><button id="next" aria-label="Next screenshot">→</button
+          ><button aria-label="Close" id="close">×</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="../../gallery.js?v=5"></script>
+    <script>
+      const nodes = document.querySelectorAll('[data-node]');
+      nodes.forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            nodes.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+            document.querySelectorAll('.explain p').forEach((p, j) => (p.hidden = i !== j));
+          }),
+      );
+    </script>
+  </body>
+</html>

@@ -1,128 +1,438 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Karson Sun — full-stack developer open to roles in New Zealand. Selected work in mobile apps, AI and web development.">
-<link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="icon" href="assets/ks.svg"><title>Karson Sun · Selected Work</title>
-<link rel="stylesheet" href="style.css?v=11">
-<body id="top">
-
-<header>
-<a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
-<nav><a href="#about">About</a><a href="#work">Work</a><a class="gh" href="https://github.com/Karson421">GitHub ↗</a><a href="#contact">Contact</a></nav>
-</header>
-<main>
-<div class="stage">
-<div class="hero">
-<canvas aria-hidden="true"></canvas>
-<div class="identity">
-<h1>Karson Sun</h1>
-<p>Full-stack developer</p>
-</div>
-<a href="#about" class="down" aria-label="About Karson"><svg width="24" height="32" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M12 3v25m-8-8 8 8 8-8" stroke="currentColor" stroke-width="1.5"/></svg></a>
-</div>
-</div>
-<section id="about">
-  <div class="about-intro">
-    <figure class="photo"><img src="assets/karson.png?v=2" width="1448" height="2172" alt="Karson Sun in afternoon sunlight"><figcaption>Karson Sun <span>New Zealand · <time id="localtime"></time></span></figcaption></figure>
-    <div class="sculpture" aria-hidden="true"><svg viewBox="-200 -200 400 400"></svg></div>
-  </div>
-  <div class="portrait">
-    <h2 class="eyebrow">About me</h2>
-    <p class="lead">I’m Karson. I build web and mobile apps around everyday decisions.</p>
-    <p>In <a href="#larder">Larder</a>, a photo of what’s left in the fridge becomes a dinner plan. In <a href="#arcana">ArcanaVerse</a>, a personal question and three tarot cards shape a live reading.</p>
-    <p>I’m looking for frontend and full-stack roles in New Zealand.</p>
-    <a class="link" href="#work">Explore my work <span>↓</span></a>
-    <a class="link reel" href="assets/larder.mp4?v=2" hidden>Play all demos <span>↗</span></a>
-  </div>
-</section>
-<section id="work">
-  <div class="label"><h2>Selected work</h2><button id="view" hidden aria-pressed="false">Index view</button><div class="index" aria-label="Jump to a project"><a href="#larder">Larder</a><a href="#arcana">ArcanaVerse</a><a href="#pinkbook">Pinkbook</a></div></div>
-<article id="larder" class="project">
-  <div class="story">
-    <small>01　 /　 Mobile & web</small>
-    <h3>Larder</h3>
-    <h4>Cook what you have. Waste less.</h4>
-    <p>Snap a photo of your fridge. A vision language model suggests recipes using what’s on hand. Pick a dish and schedule it in the weekly planner before fresh ingredients go to waste.</p>
-    <p class="stack">React Native · Expo · ASP.NET Core · Vision AI</p>
-    <details><summary>How does a photo become a meal plan?</summary>
-      <p>The app sends the photo and cooking preferences together. It parses the model’s response into recipes with quantities and steps, so you can open a dish while its cover image is still being generated.</p>
-      <a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/AIModalScreen.tsx#L763-L826">See photo input and recipe parsing ↗</a>
-      <p>The planner uses the same recipe data. Pick a future time to add the meal to the cooking queue without retyping the ingredients.</p>
-      <a href="https://github.com/Karson421/larder-showcase/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/RecipeDetailScreen.tsx#L314-L325">See meal scheduling ↗</a></details>
-    <div class="actions"><a class="watch" href="assets/larder.mp4?v=2" data-description="An AI-generated sample fridge photo leads to a spinach, feta and tomato egg skillet. Open the recipe and schedule it for 6:30 pm. Generation time shortened."><i aria-hidden="true">▶</i> Watch demo <small>0:23</small></a><a class="link" href="https://github.com/Karson421/larder-showcase">View source <span>↗</span></a></div>
-  </div>
-  <div class="showcase">
-    <div class="screen">
-      <a class="shot" href="assets/larder.jpg" data-caption="Start with what’s already in the fridge." aria-label="Enlarge Larder Discover"><img loading="lazy" src="assets/larder.jpg" alt="Larder — Discover"><img class="phone" loading="lazy" src="assets/larder-mobile.jpg" alt="Larder on a phone"></a>
-      <a class="shot" href="assets/fridge.jpg" data-caption="A sample fridge photo and a request to use fresh ingredients first." aria-label="Enlarge Larder Photo" hidden><img loading="lazy" src="assets/fridge.jpg" alt="Larder — Photo"></a>
-      <a class="shot" href="assets/plan.jpg?v=2" data-caption="A spinach, feta and tomato egg skillet scheduled for 6:30 pm." aria-label="Enlarge Larder Plan" hidden><img loading="lazy" src="assets/plan.jpg?v=2" alt="Larder — Plan"></a>
-      <a class="shot" href="assets/larder-mobile.jpg" data-caption="Browse recipes on the go." aria-label="Enlarge Larder Mobile" hidden><img loading="lazy" src="assets/larder-mobile.jpg" alt="Larder — Mobile"></a>
-      <span class="expand" aria-hidden="true">＋</span>
-    </div>
-    <div class="strip"><div class="choices" role="group" aria-label="Larder screens"><button aria-pressed="true">Discover</button><button aria-pressed="false">Photo</button><button aria-pressed="false">Plan</button><button aria-pressed="false">Mobile</button></div></div>
-    <p class="caption" aria-live="polite">Start with what’s already in the fridge.</p>
-  </div>
-</article>
-<article id="arcana" class="project">
-  <div class="story">
-    <small>02　 /　 Web</small>
-    <h3>ArcanaVerse</h3>
-    <h4>One question. Three cards.</h4>
-    <p>Ask in your own words and draw three cards. A language model combines your question, the cards and available profile details to stream a personal tarot reading as you watch.</p>
-    <p class="stack">React · ASP.NET Core · Server-sent events</p>
-    <details><summary>What shapes the live reading?</summary>
-      <p>The API looks up the signed-in profile and resolves the selected card IDs to names. It combines those details with the exact wording of the question in one prompt.</p>
-      <a href="https://github.com/Karson421/arcanaverse-showcase/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/backend/Api/Services/Implementations/FortuneService.cs#L170-L245">See how the prompt is built ↗</a>
-      <p>As the model writes, ASP.NET Core flushes each piece over an open HTTP connection. React can display the first lines while the rest of the reading is still arriving.</p>
-      <a href="https://github.com/Karson421/arcanaverse-showcase/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/backend/Api/Controllers/V1/FortunesController.cs#L95-L138">Follow the response stream ↗</a></details>
-    <div class="actions"><a class="watch" href="assets/arcana.mp4" data-description="Ask how to feel at home in a new city, then draw three cards and watch the answer stream in. Waiting time shortened."><i aria-hidden="true">▶</i> Watch demo <small>0:24</small></a><a class="link" href="https://github.com/Karson421/arcanaverse-showcase">View source <span>↗</span></a></div>
-  </div>
-  <div class="showcase">
-    <div class="screen">
-      <a class="shot" href="assets/question.jpg" data-caption="“How can I feel more at home in a new city?”" aria-label="Enlarge ArcanaVerse Question"><img loading="lazy" src="assets/question.jpg" alt="ArcanaVerse — Question"></a>
-      <a class="shot" href="assets/draw.jpg" data-caption="Choose three cards to explore the question." aria-label="Enlarge ArcanaVerse Draw" hidden><img loading="lazy" src="assets/draw.jpg" alt="ArcanaVerse — Draw"></a>
-      <a class="shot" href="assets/reading.jpg" data-caption="The Sun connects a new city with a familiar morning ritual." aria-label="Enlarge ArcanaVerse Reading" hidden><img loading="lazy" src="assets/reading.jpg" alt="ArcanaVerse — Reading"></a>
-      <span class="expand" aria-hidden="true">＋</span>
-    </div>
-    <div class="strip"><div class="choices" role="group" aria-label="ArcanaVerse screens"><button aria-pressed="true">Question</button><button aria-pressed="false">Draw</button><button aria-pressed="false">Reading</button></div></div>
-    <p class="caption" aria-live="polite">“How can I feel more at home in a new city?”</p>
-  </div>
-</article>
-<article id="pinkbook" class="project">
-  <div class="story">
-    <small>03　 /　 Web</small>
-    <h3>Pinkbook</h3>
-    <h4>Find a story worth reading.</h4>
-    <p>Search a community journal by title, writer or date. Reorder the results without losing the search.</p>
-    <p class="stack">SvelteKit · Node.js · SQLite</p>
-    <details><summary>How does the API build the query?</summary><p>SQLite receives the search text as a bound value. A fixed map translates sort options into column names, with publication date as the fallback. Readers can change the order while keeping the same matches.</p><a href="https://github.com/Karson421/blog-showcase/blob/e3ef4dba0ee570709f3eea6d4f05def1b9d1d0de/backend/src/data/article-dao.js#L26-L60">See the query ↗</a>
-      <p>An integration test sends an unknown sort field and checks that the API still returns the seeded articles.</p>
-      <a href="https://github.com/Karson421/blog-showcase/blob/e3ef4dba0ee570709f3eea6d4f05def1b9d1d0de/backend/test/showcase-flow.test.js#L86-L90">Read the test ↗</a></details>
-    <div class="actions"><a class="watch" href="assets/pinkbook.mp4" data-description="Search titles for “the”, then switch the order from publication date to title. The same stories appear in a different order."><i aria-hidden="true">▶</i> Watch demo <small>0:11</small></a><a class="link" href="https://github.com/Karson421/blog-showcase/tree/improve/journal-discovery">View source <span>↗</span></a></div>
-  </div>
-  <div class="showcase">
-    <div class="screen">
-      <a class="shot" href="assets/pinkbook.jpg" data-caption="A featured story leads into the community feed." aria-label="Enlarge Pinkbook Explore" ><img loading="lazy" src="assets/pinkbook.jpg" alt="Pinkbook — Explore"></a>
-      <a class="shot" href="assets/stories.jpg" data-caption="Search, sort and manage posts in the writer’s own journal." aria-label="Enlarge Pinkbook Your stories" hidden><img loading="lazy" src="assets/stories.jpg" alt="Pinkbook — Your stories"></a>
-      <span class="expand" aria-hidden="true">＋</span>
-    </div>
-    <div class="strip"><div class="choices" role="group" aria-label="Pinkbook screens"><button aria-pressed="true">Explore</button><button aria-pressed="false">Your stories</button></div></div>
-    <p class="caption" aria-live="polite">A featured story leads into the community feed.</p>
-  </div>
-</article>
-<p class="credit">These projects began as university team work. Each repository documents its origins and subsequent changes.</p>
-</section>
-<section id="contact"><h2>Let’s talk.</h2><div><a id="email" href="mailto:sunkarson@gmail.com">sunkarson@gmail.com</a>
-<button hidden id="copy" aria-label="Copy email address"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></svg></button></div>
-<p id="copy-status" role="status"></p></section>
-</main>
-<footer>Karson Sun <button id="motion" hidden type="button">Motion on</button> <a href="https://github.com/Karson421">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
-<dialog aria-label="Project screenshots"><div class="panel"><img alt=""><div><button id="prev" aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button id="next" aria-label="Next screenshot">→</button><button aria-label="Close" id="close">×</button></div></div></dialog>
-<dialog id="film" aria-labelledby="film-name">
-  <div><strong id="film-name"></strong><button aria-label="Close video">×</button></div>
-  <video controls playsinline preload="none" aria-describedby="film-text"></video>
-  <p id="film-text"></p><div class="queue" hidden><button id="lastFilm">← Previous</button><span></span><button id="nextFilm">Next →</button></div>
-</dialog>
-<script type="module" src="site.js?v=11"></script>
-</body></html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta
+    name="description"
+    content="Karson Sun — graduate software engineer open to roles in New Zealand. Selected work in mobile apps, AI and web development."
+  />
+  <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="icon" href="assets/ks.svg" /><title>Karson Sun · Selected Work</title>
+  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="edition.css?v=5" />
+  <body id="top">
+    <header>
+      <a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
+      <nav>
+        <a href="#about">About</a><a class="gh" href="#education">Education</a><a href="#work">Work</a
+        ><a class="gh" href="#play">Playground</a>
+        <a class="gh" href="https://github.com/Karson421">GitHub ↗</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <div class="stage">
+        <div class="hero">
+          <canvas aria-hidden="true"></canvas>
+          <div class="identity">
+            <h1>Karson Sun</h1>
+            <p>Graduate Software Engineer</p>
+          </div>
+          <a href="#about" class="down" aria-label="About Karson"
+            ><svg width="24" height="32" viewBox="0 0 24 32" fill="none" aria-hidden="true">
+              <path d="M12 3v25m-8-8 8 8 8-8" stroke="currentColor" stroke-width="1.5" /></svg
+          ></a>
+        </div>
+      </div>
+      <section id="about">
+        <div class="about-intro">
+          <figure class="photo">
+            <img
+              src="assets/karson.png?v=2"
+              width="1448"
+              height="2172"
+              alt="Karson Sun in afternoon sunlight"
+            />
+            <figcaption>
+              Karson Sun <span>New Zealand · <time id="localtime"></time></span>
+            </figcaption>
+          </figure>
+          <div class="sculpture" aria-hidden="true"><svg viewBox="-200 -200 400 400"></svg></div>
+        </div>
+        <div class="portrait">
+          <h2 class="eyebrow">About me</h2>
+          <p class="lead">I build software for <em>everyday decisions.</em></p>
+          <p>
+            I’m Karson, an IT graduate from the University of Auckland. I like solving the small problems that make a big difference to someone using an app. In Larder, for example, you can start cooking while the recipe photo is still loading.
+          </p>
+          <p>
+            I build React and React Native interfaces and the .NET APIs behind them. I’m looking for
+            graduate frontend and full-stack roles in New Zealand.
+          </p>
+          <a class="link" href="#work">Explore my work <span>↓</span></a>
+          <a class="link reel" href="profile.html">Résumé ↗</a>
+        </div>
+      </section>
+      <section id="education">
+        <div class="eduhead">
+          <h2>Education</h2>
+          <a href="profile.html">View résumé ↗</a>
+        </div>
+        <div class="degree">
+          <div>
+            <small>2024 — 2026</small>
+            <h3>University of Auckland</h3>
+            <p>Master of Information Technology</p>
+          </div>
+          <div>
+            <strong>8.125 <i>/ 9</i></strong>
+            <p>GPA · First Class Honours</p>
+          </div>
+        </div>
+        <details class="grades" open>
+          <summary>Selected course results</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Title</th>
+                <th>Points</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>COMPSCI 718</td>
+                <th scope="row">Programming for Industry</th>
+                <td>30</td>
+                <td>A</td>
+              </tr>
+              <tr>
+                <td>COMPSCI 719</td>
+                <th scope="row">Programming with Web Technologies</th>
+                <td>30</td>
+                <td>A+</td>
+              </tr>
+              <tr>
+                <td>COMPSCI 702</td>
+                <th scope="row">Security for Smart Devices</th>
+                <td>15</td>
+                <td>A+</td>
+              </tr>
+              <tr>
+                <td>COMPSCI 732</td>
+                <th scope="row">Software Tools and Techniques</th>
+                <td>15</td>
+                <td>A</td>
+              </tr>
+              <tr>
+                <td>INFOSYS 703</td>
+                <th scope="row">Managing with Artificial Intelligence</th>
+                <td>15</td>
+                <td>A−</td>
+              </tr>
+              <tr>
+                <td>COMPSCI 701</td>
+                <th scope="row">Creating Maintainable Software</th>
+                <td>15</td>
+                <td>A−</td>
+              </tr>
+              <tr>
+                <td>COMPSCI 742</td>
+                <th scope="row">Advanced Internet: Global Data Communications</th>
+                <td>15</td>
+                <td>A−</td>
+              </tr>
+              <tr>
+                <td>DIGIHLTH 706</td>
+                <th scope="row">Health Data Analytics</th>
+                <td>15</td>
+                <td>A−</td>
+              </tr>
+              <tr>
+                <td>INFOSYS 722</td>
+                <th scope="row">Data Mining and Big Data</th>
+                <td>15</td>
+                <td>A+</td>
+              </tr>
+              <tr>
+                <td>COMPSCI 778</td>
+                <th scope="row">Internship</th>
+                <td>60</td>
+                <td>A+</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>ACADINT A01 · Academic Integrity Course · Completed (non-credit)</p>
+        </details>
+      </section>
+      <section id="work">
+        <div class="label">
+          <h2>Selected work</h2>
+          <button id="view" hidden aria-pressed="false">Index view</button>
+          <div class="index" aria-label="Jump to a project">
+            <a href="#larder">Larder</a><a href="#arcana">ArcanaVerse</a><a href="#pinkbook">Pinkbook</a>
+          </div>
+        </div>
+        <article class="project" id="larder">
+          <div class="story">
+            <small>01　 /　 Mobile + web　 /　 AI meal planning</small>
+            <h3><a href="work/larder/">Larder</a></h3>
+            <h4>Cook what you have.</h4>
+            <p>
+              A photo of the fridge becomes a recipe and a place on the weekly plan. Use fresh
+              ingredients before they go to waste.
+            </p>
+            <p class="stack">React Native · Expo · ASP.NET Core · Vision AI</p>
+            <div class="actions">
+              <a class="study-link" href="work/larder/">View case study <span>↗</span></a
+              ><button class="try" aria-expanded="false" data-feature="Show fridge">Show interface</button>
+            </div>
+          </div>
+          <div class="scene">
+            <a class="preview" hidden href="work/larder/" aria-label="Open Larder case study"
+              ><img
+                src="assets/larder.jpg"
+                alt="Larder recipe library and fridge photo upload"
+                loading="lazy"
+                width="1280"
+                height="800"
+              /><span aria-hidden="true">↗</span></a
+            >
+            <div class="peek" hidden role="group" aria-label="Preview screens">
+              <button
+                aria-pressed="true"
+                data-screen="0"
+                data-slug="larder"
+                data-src="assets/larder.jpg"
+                data-alt="Larder — Discover"
+              >
+                Discover</button
+              ><button
+                aria-pressed="false"
+                data-screen="1"
+                data-slug="larder"
+                data-src="assets/fridge.jpg"
+                data-alt="Larder — Photo"
+              >
+                Photo</button
+              ><button
+                aria-pressed="false"
+                data-screen="2"
+                data-slug="larder"
+                data-src="assets/plan.jpg?v=2"
+                data-alt="Larder — Plan"
+              >
+                Plan</button
+              ><button
+                aria-pressed="false"
+                data-screen="3"
+                data-slug="larder"
+                data-src="assets/larder-mobile.jpg"
+                data-alt="Larder — Mobile"
+              >
+                Mobile
+              </button>
+            </div>
+            <div class="experiment">
+              <div class="dish">
+                <img
+                  src="assets/editorial/dinner.webp"
+                  loading="lazy"
+                  alt="Spinach, feta and tomato egg skillet"
+                />
+                <div class="before">
+                  <img
+                    src="assets/editorial/fridge.jpg"
+                    loading="lazy"
+                    alt="Eggs, tomatoes, spinach and feta in the fridge"
+                  />
+                </div>
+                <span aria-hidden="true">↔</span
+                ><input
+                  type="range"
+                  id="reveal"
+                  min="0"
+                  max="100"
+                  value="32"
+                  aria-label="Compare fridge photo with generated meal"
+                />
+                <div class="dishlabels">Fridge photo <b>Generated recipe</b></div>
+              </div>
+            </div>
+          </div>
+          <a class="listthumb" href="work/larder/"
+            ><img loading="lazy" src="assets/larder.jpg" alt="Larder case study"
+          /></a>
+          <a class="case" href="work/larder/">View case study ↗</a>
+        </article>
+        <article class="project" id="arcana">
+          <div class="story">
+            <small>02　 /　 Web　 /　 Streaming AI</small>
+            <h3><a href="work/arcanaverse/">ArcanaVerse</a></h3>
+            <h4>One question. Three cards.</h4>
+            <p>
+              A personal tarot reading shaped by your question, available profile details and the cards
+              you draw. The answer arrives line by line.
+            </p>
+            <p class="stack">React · ASP.NET Core · Server-sent events</p>
+            <div class="actions">
+              <a class="study-link" href="work/arcanaverse/">View case study <span>↗</span></a
+              ><button class="try" aria-expanded="false" data-feature="Show cards">Show interface</button>
+            </div>
+          </div>
+          <div class="scene">
+            <a class="preview" hidden href="work/arcanaverse/" aria-label="Open ArcanaVerse case study"
+              ><img
+                src="assets/reading.jpg"
+                alt="Personalised interpretation of a three-card spread"
+                loading="lazy"
+                width="1280"
+                height="800"
+              /><span aria-hidden="true">↗</span></a
+            >
+            <div class="peek" hidden role="group" aria-label="Preview screens">
+              <button
+                aria-pressed="true"
+                data-screen="2"
+                data-slug="arcanaverse"
+                data-src="assets/reading.jpg"
+                data-alt="ArcanaVerse — Reading"
+              >
+                Reading</button
+              ><button
+                aria-pressed="false"
+                data-screen="0"
+                data-slug="arcanaverse"
+                data-src="assets/question.jpg"
+                data-alt="ArcanaVerse — Question"
+              >
+                Question</button
+              ><button
+                aria-pressed="false"
+                data-screen="1"
+                data-slug="arcanaverse"
+                data-src="assets/draw.jpg"
+                data-alt="ArcanaVerse — Draw"
+              >
+                Draw
+              </button>
+            </div>
+            <div class="experiment">
+              <div class="oracle">
+                <div class="fan"></div>
+                <p role="status">Choose three cards for a sample reflection.</p>
+                <button class="again">Shuffle deck ↻</button>
+              </div>
+            </div>
+          </div>
+          <a class="listthumb" href="work/arcanaverse/"
+            ><img loading="lazy" src="assets/reading.jpg" alt="ArcanaVerse case study"
+          /></a>
+          <a class="case" href="work/arcanaverse/">View case study ↗</a>
+        </article>
+        <article class="project" id="pinkbook">
+          <div class="story">
+            <small>03　 /　 Web　 /　 Publishing</small>
+            <h3><a href="work/pinkbook/">Pinkbook</a></h3>
+            <h4>A journal for the curious.</h4>
+            <p>
+              Explore community writing by title, date or author. Follow a conversation, then switch to
+              your own writing space.
+            </p>
+            <p class="stack">SvelteKit · Node.js · SQLite</p>
+            <div class="actions">
+              <a class="study-link" href="work/pinkbook/">View case study <span>↗</span></a
+              ><button class="try" aria-expanded="false" data-feature="Show covers">Show interface</button>
+            </div>
+          </div>
+          <div class="scene">
+            <a class="preview" hidden href="work/pinkbook/" aria-label="Open Pinkbook case study"
+              ><img
+                src="assets/stories.jpg"
+                alt="Pinkbook writer’s journal and story search"
+                loading="lazy"
+                width="1280"
+                height="800"
+              /><span aria-hidden="true">↗</span></a
+            >
+            <div class="peek" hidden role="group" aria-label="Preview screens">
+              <button
+                aria-pressed="true"
+                data-screen="1"
+                data-slug="pinkbook"
+                data-src="assets/stories.jpg"
+                data-alt="Pinkbook — Your stories"
+              >
+                Your stories</button
+              ><button
+                aria-pressed="false"
+                data-screen="0"
+                data-slug="pinkbook"
+                data-src="assets/pinkbook.jpg"
+                data-alt="Pinkbook — Explore"
+              >
+                Explore
+              </button>
+            </div>
+            <div class="experiment">
+              <div class="issue">
+                <div class="cover">
+                  <img loading="lazy" alt="Mountain landscape" src="assets/editorial/mountain.jpg" />
+                  <div>Pinkbook</div>
+                  <p>Walking</p>
+                </div>
+                <div class="turn">
+                  <button aria-label="Previous story">←</button><span aria-live="polite">01 / 03</span
+                  ><button aria-label="Next story">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a class="listthumb" href="work/pinkbook/"
+            ><img loading="lazy" src="assets/stories.jpg" alt="Pinkbook case study"
+          /></a>
+          <a class="case" href="work/pinkbook/">View case study ↗</a>
+        </article>
+        <p class="credit">
+          Three university team projects, revisited for this portfolio. Each case study separates my work
+          from the wider system.
+        </p>
+      </section>
+      <section id="play">
+        <div>
+          <small>Playground　 /　 01</small>
+          <h2>Lines in <em>motion.</em></h2>
+          <p>
+            One ellipse, drawn many times. Change the angle between each line and watch the shape unfold.
+          </p>
+          <label>Rotation <input type="range" min="1" max="90" value="28" id="twist" /></label>
+          <label>Layers <input type="range" min="8" max="100" value="60" id="layers" /></label>
+          <button id="mix">Shuffle shape ↗</button><button id="save">Save SVG ↓</button>
+        </div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="A generative study of colour and rotation"
+          viewBox="-215 -215 430 430"
+          id="art"
+        ></svg>
+      </section>
+      <section id="contact">
+        <p>Graduate Software Engineer　 /　 New Zealand</p>
+        <h2>Let’s <em>talk.</em></h2>
+        <div>
+          <a id="email" href="mailto:sunkarson@gmail.com">sunkarson@gmail.com</a>
+          <button hidden id="copy" aria-label="Copy email address">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <rect x="8" y="8" width="13" height="13" rx="3" />
+              <path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1" />
+            </svg>
+          </button>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </section>
+    </main>
+    <footer>
+      <a href="profile.html">Résumé ↗</a> <button id="motion" hidden type="button">Motion on</button>
+      <a href="https://github.com/Karson421">GitHub ↗</a><a href="#top">Back to top ↑</a>
+    </footer>
+    <script type="module" src="site.js?v=16"></script>
+  </body>
+</html>

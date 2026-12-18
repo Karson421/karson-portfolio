@@ -1300,3 +1300,10 @@ document.querySelector('.stage').addEventListener('pointermove',e=>{
   if(!frame)frame=requestAnimationFrame(tick);
 });
 document.querySelector('.stage').addEventListener('pointerleave',()=>previous=null);
+
+document.querySelector('.hero').addEventListener('pointerdown',e=>{
+  if(motion.matches||window.still||scrollY>canvas.clientHeight*.52||e.target.closest('a,button'))return;
+  const angle=Math.random()*Math.PI*2;
+  pending={x:e.clientX,y:e.clientY,dx:46*Math.cos(angle),dy:46*Math.sin(angle)};
+  if(!frame)frame=requestAnimationFrame(tick);
+});

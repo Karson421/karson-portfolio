@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pinkbook · Karson Sun</title
+  ><link rel="stylesheet" href="../../style.css?v=12" /><link
+    rel="stylesheet"
+    href="../../edition.css?v=5"
+  />
+  <body class="study pinkbook">
+    <header class="docked">
+      <a href="../../">Karson Sun.</a><a href="../../#pinkbook">← Selected work</a>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="case-intro">
+          <small>Case study　 /　 03</small>
+          <h1>Pinkbook</h1>
+          <p>Searching and publishing stories</p>
+          <p class="stack">SvelteKit · Node.js · SQLite</p>
+          <div class="study-actions">
+            <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
+            ><a
+              class="link"
+              href="https://github.com/Karson421/blog-showcase/tree/improve/journal-discovery"
+              >View source <span>↗</span></a
+            >
+          </div>
+          <a class="read-on" href="#role">My contribution ↓</a>
+        </div>
+        <article class="project" id="pinkbook">
+          <div class="showcase">
+            <div class="screen">
+              <a
+                class="shot"
+                href="../../assets/pinkbook.jpg"
+                data-caption="A featured story leads into the community feed."
+                aria-label="Enlarge Pinkbook Explore"
+                ><img loading="lazy" src="../../assets/pinkbook.jpg" alt="Pinkbook — Explore"
+              /></a>
+              <a
+                class="shot"
+                href="../../assets/stories.jpg"
+                data-caption="Search, sort and manage posts in the writer’s own journal."
+                aria-label="Enlarge Pinkbook Your stories"
+                hidden
+                ><img loading="lazy" src="../../assets/stories.jpg" alt="Pinkbook — Your stories"
+              /></a>
+              <span class="expand" aria-hidden="true">＋</span>
+            </div>
+            <div class="strip">
+              <div class="choices" role="group" aria-label="Pinkbook screens">
+                <button aria-pressed="true">Explore</button
+                ><button aria-pressed="false">Your stories</button>
+              </div>
+            </div>
+            <p class="caption" aria-live="polite">A featured story leads into the community feed.</p>
+          </div>
+        </article>
+      </section>
+      <section class="chapter" id="role">
+        <h2>My part</h2>
+        <div>
+          <p>
+            My work focused on the account experience and avatar preview. The walkthrough also shows the
+            team’s publishing and discovery tools.
+          </p>
+          <small>University team project · Portfolio edition</small>
+        </div>
+      </section>
+      <section class="chapter flow">
+        <h2>How it works</h2>
+        <div class="nodes">
+          <button aria-pressed="true" data-node="0"><small>01</small>Search</button
+          ><button aria-pressed="false" data-node="1"><small>02</small>API</button
+          ><button aria-pressed="false" data-node="2"><small>03</small>SQLite</button
+          ><button aria-pressed="false" data-node="3"><small>04</small>Feed</button>
+        </div>
+        <div class="explain" aria-live="polite">
+          <p>
+            Readers choose title, writer or date. The compact search controls remain available while
+            scrolling.
+          </p>
+          <p hidden>The Node.js route accepts search terms separately from the requested ordering.</p>
+          <p hidden>
+            Search text is bound as a parameter. The query maps sort options to known columns and falls
+            back to publication date.
+          </p>
+          <p hidden>
+            The SvelteKit interface presents the matching stories in the chosen order, with images,
+            authors and dates.
+          </p>
+        </div>
+      </section>
+      <section class="chapter">
+        <h2>Engineering</h2>
+        <div>
+          <p>
+            Readers often want the latest writing by one person. Separating the field to search from the
+            order to display keeps that question easy to express.
+          </p>
+          <details>
+            <summary>How does the API build the query?</summary>
+            <p>
+              SQLite receives the search text as a bound value. A fixed map translates sort options into
+              column names, with publication date as the fallback. Readers can change the order while
+              keeping the same matches.
+            </p>
+            <a
+              href="https://github.com/Karson421/blog-showcase/blob/e3ef4dba0ee570709f3eea6d4f05def1b9d1d0de/backend/src/data/article-dao.js#L26-L60"
+              >See the query ↗</a
+            >
+            <p>
+              An integration test sends an unknown sort field and checks that the API still returns the
+              seeded articles.
+            </p>
+            <a
+              href="https://github.com/Karson421/blog-showcase/blob/e3ef4dba0ee570709f3eea6d4f05def1b9d1d0de/backend/test/showcase-flow.test.js#L86-L90"
+              >Read the test ↗</a
+            >
+          </details>
+          <h3>Verification</h3>
+          <p>
+            The repository includes a test that sends an unknown sort field and checks that the API still
+            returns the seeded article collection.
+          </p>
+        </div>
+      </section>
+
+      <section class="walk">
+        <details>
+          <summary>Recorded walkthrough</summary>
+          <video
+            playsinline
+            controls
+            preload="none"
+            poster="../../assets/pinkbook.jpg"
+            src="../../assets/pinkbook.mp4"
+            aria-label="Pinkbook walkthrough"
+          ></video>
+          <p class="caption">
+            Search titles for “the”, then switch the order from publication date to title. The same
+            stories appear in a different order.
+          </p>
+        </details>
+      </section>
+      <footer><a href="../../#work">All work</a><a href="../larder/">Next · Larder ↗</a></footer>
+    </main>
+    <dialog aria-label="Project screenshots">
+      <div class="panel">
+        <img alt="" />
+        <div>
+          <button id="prev" aria-label="Previous screenshot">←</button><span aria-live="polite"></span
+          ><button id="next" aria-label="Next screenshot">→</button
+          ><button aria-label="Close" id="close">×</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="../../gallery.js?v=5"></script>
+    <script>
+      const nodes = document.querySelectorAll('[data-node]');
+      nodes.forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            nodes.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+            document.querySelectorAll('.explain p').forEach((p, j) => (p.hidden = i !== j));
+          }),
+      );
+    </script>
+  </body>
+</html>
