@@ -29,11 +29,11 @@ let config = {
     SIM_RESOLUTION: 128,
     DYE_RESOLUTION: 640,
     CAPTURE_RESOLUTION: 512,
-    DENSITY_DISSIPATION: 2.2,
+    DENSITY_DISSIPATION: 1.55,
     VELOCITY_DISSIPATION: 2,
     PRESSURE: 0.8,
     PRESSURE_ITERATIONS: 12,
-    CURL: 18,
+    CURL: 8,
     SPLAT_RADIUS: 0.25,
     SPLAT_FORCE: 6000,
     SHADING: true,
@@ -418,7 +418,11 @@ const displayShaderSource = `
     #endif
 
         float a = max(c.r, max(c.g, c.b));
-        gl_FragColor = vec4(c / max(1.,a),1.);
+        // A saturated tint at the edges and a white core in fresh dye.
+        vec3 tint = c / max(a, 0.001);
+        float coverage = smoothstep(0.025, 0.58, a);
+        float highlight = smoothstep(1.1, 3.4, a);
+        gl_FragColor = vec4(mix(vec3(1.), tint, coverage * (1. - 0.95 * highlight)), 1.);
     }
 `;
 
@@ -1253,7 +1257,7 @@ function hashCode (s) {
 };
 
 // Custom pointer flow. Transparent white at rest via CSS inversion and multiply.
-const inks=[[0,.91,.64],[0,.65,1],[0,.16,1],[.98,0,.42],[1,.16,0],[.83,.74,0],[.36,1,0],[0,.96,.24]];
+const inks=[[.22,.24,1],[.58,.1,1],[1,.06,.58],[1,.36,.1],[1,.84,.04],[.06,.93,.51],[.05,.81,1],[.14,.4,1]];
 let pending,previous,frame=0,last=0,start=0,phase=0;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 document.addEventListener('visibilitychange',()=>{if(document.hidden){canvas.style.opacity=0;previous=null;pending=null;start=0;}});
@@ -1270,28 +1274,28 @@ function tick(now){
     }
     let speed=Math.hypot(dx,dy);
     let steps=Math.min(7,Math.ceil(speed/16)+1);
-    config.SPLAT_RADIUS=0.055+Math.min(speed,75)*0.00145;
+    config.SPLAT_RADIUS=0.095+Math.min(speed,75)*0.0016;
     for(let i=1;i<=steps;i++){
-      phase=(phase+speed/steps/112)%inks.length;
+      phase=(phase+speed/steps/155)%inks.length;
       let k=Math.floor(phase),f=phase-k;
-      let [r,g,b]=inks[k].map((v,j)=>(v*(1-f)+inks[(k+1)%inks.length][j]*f)*.57);
+      let [r,g,b]=inks[k].map((v,j)=>(v*(1-f)+inks[(k+1)%inks.length][j]*f)*.74);
       let force=Math.min(1,65/(speed||1))*2.9/steps;
       splat((x-dx*(1-i/steps))/canvas.clientWidth,1-(y-dy*(1-i/steps))/canvas.clientHeight,dx*force,-dy*force,{r,g,b});
     }
     start=now;
   }
   const age=now-start;
-  canvas.style.opacity=0.90*Math.max(0,1-Math.pow(age/1850,1.45));
+  canvas.style.opacity=0.91*Math.max(0,1-Math.pow(age/1850,1.45));
   if(age>=1850){previous=null;return}
   step(Math.min(.024,(now-last)/1000));last=now;render(null);
   frame=requestAnimationFrame(tick);
 }
 document.querySelector('.stage').addEventListener('pointermove',e=>{
-  if(motion.matches||window.still||e.pointerType==='touch')return;
-  const x=e.clientX,y=e.pageY;
+  if(motion.matches||window.still||scrollY>canvas.clientHeight*.52||e.pointerType==='touch')return;
+  const x=e.clientX,y=e.clientY;
   const dx=previous?x-previous.x:2,dy=previous?y-previous.y:1;
   previous={x,y};
-  document.body.classList.add("painted");
+
   pending={x,y,dx:(pending?.dx||0)+dx,dy:(pending?.dy||0)+dy};
   if(!frame)frame=requestAnimationFrame(tick);
 });

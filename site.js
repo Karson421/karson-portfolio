@@ -1,9 +1,4 @@
 const $=s=>document.querySelector(s);
-for(let n=0;n<24;n++){
-  const ray=document.createElement('i');
-  ray.style.cssText='transform:rotate('+n*15+'deg);background:hsl('+(n*15-30)+' 100% 52%)';
-  $('.sun').append(ray);
-}
 const projects=[
  ['Larder','larder','AI meal planning · Web & mobile','From a fridge photo to a grocery list. Explore recipes, adjust portions and plan dinners for the week.','React Native · Expo · ASP.NET Core · PostgreSQL','larder-showcase'],
  ['ArcanaVerse','arcana','Interactive tarot · Web','Find a card in a 78-card gallery, check a daily fortune and follow a guided reading as it unfolds.','React · ASP.NET Core · Streaming AI','arcanaverse-showcase'],
@@ -62,6 +57,7 @@ function sync(){
   $('#motion').innerHTML='<b></b> Motion '+(window.still?'off':'on');
   $('#motion').setAttribute('aria-pressed',String(!window.still));
   document.body.classList.toggle('still',window.still);
+  measure();
   if(!loaded && !window.still && fine.matches){
     loaded=true;
     const script=document.createElement('script');
@@ -74,5 +70,46 @@ $('#motion').onclick=()=>{
   try{localStorage.setItem('prism-motion',preference?'off':'on')}catch{}
   sync();
 };
+// The name stays in document order. The header takes over at exactly the same scale.
+const hero=$('.hero'), stage=$('.stage'), title=$('h1'), mark=$('.mark');
+const bio=$('.identity p'), cue=$('.down'), header=$('header');
+let geometry, scheduled=false;
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function measure(){
+  title.style.transform='none';
+  mark.textContent='Karson Sun';
+  const from=title.getBoundingClientRect(), to=mark.getBoundingClientRect();
+  geometry={
+    x:to.left-from.left, y:to.top-from.top+hero.getBoundingClientRect().top,
+    ratio:to.width/from.width, height:hero.offsetHeight,
+    hold:stage.offsetHeight-hero.offsetHeight
+  };
+  renderScroll();
+}
+function renderScroll(){
+  scheduled=false;
+  const {x,y,ratio,height,hold}=geometry;
+  const offset=Math.max(0,scrollY);
+  const p=window.still?0:ease((offset-height*.105)/(height*.68));
+  const dock=window.still ? offset>height*.7 : p>=1;
+  const intro=window.still ? 1 : 1-ease(offset/(height*.27));
+  const scale=1-(1-ratio)*p;
+  title.style.transform='translate3d('+(x*p)+'px,'+(y*p+Math.max(0,offset-hold))+'px,0) scale('+scale+')';
+  title.style.opacity=dock?'0':'1';
+  const label=dock?'Karson Sun':'KS';
+  if(mark.textContent!==label)mark.textContent=label;
+  mark.style.opacity=dock?'1':String(1-ease(p*3));
+  bio.style.opacity=cue.style.opacity=intro;
+  bio.style.transform='translateY('+(-18*(1-intro))+'px)';
+  cue.style.visibility=intro<.05?'hidden':'visible';
+  hero.style.setProperty('--ink',window.still?0:1-ease(offset/(height*.52)));
+  header.classList.toggle('docked',dock);
+}
+function onScroll(){
+  if(!scheduled){scheduled=true;requestAnimationFrame(renderScroll)}
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',measure);
+document.fonts.ready.then(measure);
 reduced.onchange=fine.onchange=sync;
 sync();
