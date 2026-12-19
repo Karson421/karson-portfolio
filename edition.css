@@ -1138,3 +1138,15 @@ footer {gap:18px}
 
 .study .opening .choices {flex-wrap:wrap;justify-content:center;border-radius:22px}
 @media(max-width:540px){.study .opening .choices button{padding-inline:7px}.walk summary{flex-wrap:wrap}.walk summary small{order:2;flex-basis:100%}}
+
+.project-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap }
+.live-demo {
+  display:inline-flex; align-items:center; gap:6px; min-height:44px;
+  color:inherit; font:600 14px/1.5 system-ui; letter-spacing:0; white-space:nowrap;
+  text-decoration:underline; text-underline-offset:4px;
+}
+.live-demo:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+@media (prefers-reduced-motion:no-preference) {
+  .live-demo span { transition:transform .2s }
+  .live-demo:hover span { transform:translate(2px,-2px) }
+}
