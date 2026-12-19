@@ -32,3 +32,62 @@
 - 生产食谱 URL 只接受允许列表中的 HTTPS 网站，不跟随跳转。支持 Allrecipes、Food.com、BBC Good Food、RecipeTin Eats、Simply Recipes、Serious Eats 的 www 地址。其他站点需单独审查。网页启动不再依赖原生文件系统路径。首屏提供精选菜单，完整数据按编号分为 64 份，原生客户端保留原数据。
 - 定期备份 PostgreSQL、两个 SQLite 库、上传图片、封面和会话密钥。将备份复制到异地并定期恢复演练。不要对长期数据使用 docker compose down -v。代码回滚并不恢复数据库。单机 SQLite 版本仅在建库时初始化，升级表结构需要单独的数据库迁移方案。
 - 本次验收不含真实 OAuth 授权、真实付费模型返回、iOS 真机、跨地域网络、并发负载及公网 DNS。iOS 的 JS 与资源导出不能替代原生编译或真机验收。公网前确认 API 计费、素材许可和隐私说明。
+
+## 推送到 main 后自动更新
+
+推送到 main 是唯一需要的发布动作，不需要登录服务器手工构建。
+
+- Portfolio：`.github/workflows/pages.yml` 执行 `sh build.sh` 并发布 dist 到 GitHub Pages。ops 目录不会进入 dist。
+- 三个应用：`.github/workflows/azure.yml` 先在 ARM64 运行器测试、构建前端并打包镜像与静态文件，再创建临时预发布 `azure-<run_id>-<attempt>`。服务器上的 `ks-deploy.timer` 每 5 分钟触发 `ks-deploy.service` 运行 `/usr/local/lib/ks-update.py`，校验运行记录、main 提交和文件摘要后安装。健康检查通过才切换站点并写入 `sites/<目录>/deployed.txt`，工作流确认后删除临时发布。
+- 上线后核对：
+  ```sh
+  curl -fsS https://arcanaverse-20-89-97-249.sslip.io/deployed.txt
+  curl -fsS https://pinkbook-20-89-97-249.sslip.io/deployed.txt
+  curl -fsS https://tavola-20-89-97-249.sslip.io/deployed.txt
+  curl -fsS https://arcanaverse-20-89-97-249.sslip.io/healthz
+  gh run list -R Karson421/arcanaverse -L 3
+  gh run view <run-id> -R Karson421/arcanaverse --log-failed
+  ```
+  通常 5–6 分钟内完成。只有最新 main 提交会被安装，旧运行会被标记 Superseded。
+
+### 首次安装或重装部署器
+
+`ops/azure/update.py`、`ops/azure/ks-deploy.service` 和 `ops/azure/ks-deploy.timer` 是服务器端的部署器。服务器目录为 `/home/ksadmin/showcase`，运行用户需要能访问 Docker。安装命令（在服务器上执行）：
+
+```sh
+# 先把仓库中的 ops/azure/ 三个文件复制到服务器同一目录
+sudo install -m 644 update.py /usr/local/lib/ks-update.py
+sudo install -m 644 ks-deploy.service ks-deploy.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now ks-deploy.timer
+systemctl list-timers ks-deploy.timer
+```
+
+### 查看日志
+
+```sh
+ssh -i ~/.ssh/ks-azure-demo ksadmin@20.89.97.249
+sudo journalctl -u ks-deploy.service -n 80 --no-pager   # 最近一次安装/回滚记录
+sudo systemctl status ks-deploy.timer --no-pager        # 下次触发时间
+cd /home/ksadmin/showcase
+sudo docker compose ps
+sudo docker compose logs --tail=100 -f tarot             # 或 blog、larder、web
+```
+
+更新脚本失败时会把异常写入 `ks-deploy.service` 日志，工作流的 deploy 任务约 15 分钟后超时失败并清理临时发布。
+
+### 回滚
+
+- 自动：健康检查失败时，脚本会恢复上一版镜像（`<镜像>:previous`）、上一版站点目录和 Tavöla 的上一版 `catalogue.json`。对应目录在 `.rollback/<service>/`。
+- 推荐：在 GitHub 上 revert 出错提交并 push 到 main，让正常流水线重新部署。
+- 紧急本机回滚（先停掉定时器，避免再次装回坏版本）：
+  ```sh
+  sudo systemctl stop ks-deploy.timer
+  cd /home/ksadmin/showcase
+  sudo docker tag karson-showcase-tarot:previous karson-showcase-tarot
+  sudo docker compose up -d --no-deps --no-build --force-recreate tarot
+  sudo rm -rf sites/arcana && sudo mv .rollback/tarot/site sites/arcana
+  # larder 还需恢复 sudo cp .rollback/larder/catalogue.json catalogue.json
+  sudo systemctl start ks-deploy.timer
+  ```
+  之后仍需 revert main 上的坏提交。代码回滚不会回滚数据库；回滚前先确认没有不兼容的数据库结构变更。

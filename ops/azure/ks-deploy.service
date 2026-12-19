@@ -1,0 +1,10 @@
+[Unit]
+Description=Install verified Karson showcase builds
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ksadmin/showcase
+ExecStart=/usr/bin/python3 -u /usr/local/lib/ks-update.py
+TimeoutStartSec=14min

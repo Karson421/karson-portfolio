@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for new tested main deployments
+
+[Timer]
+OnBootSec=90s
+OnUnitInactiveSec=5min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target
