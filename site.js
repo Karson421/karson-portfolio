@@ -245,10 +245,9 @@ const seam = $('.seam-line');
 dish.classList.add('ready');
 compare.oninput = () => {
   const x = compare.valueAsNumber;
-  const bend = Math.min(10, x, 100 - x);
-  // The crop and the visible line share a curve, passing through the handle at 50%.
-  const curve = 'M' + x + ' 0 C' + (x - bend) + ' 19 ' + (x + bend) +
-    ' 31 ' + x + ' 50 S' + (x + bend) + ' 81 ' + x + ' 100';
+  // A single S-curve crosses the drag handle and relaxes at the edges.
+  const bend = Math.min(13, x, 100 - x);
+  const curve = 'M' + x + ' 0 C' + (x - bend) + ' 42 ' + (x + bend) + ' 58 ' + x + ' 100';
   edge.setAttribute('d', curve + ' H0 V0 Z');
   seam.setAttribute('d', curve);
   dish.style.setProperty('--cut', x + '%');
@@ -290,14 +289,31 @@ const rays = Array.from(
   { length: 36 },
   (_, i) => '<path transform="rotate(' + i * 10 + ')" d="M0 -35V-' + (i % 2 ? 44 : 52) + '"/>',
 ).join('');
+// The deck shares one engraved back. Each face keeps its own illustration.
+const engraving = Array.from({ length: 48 }, (_, n) => {
+  const length = [55, 42, 47, 42][n % 4];
+  return '<path transform="rotate(' + n * 7.5 + ')" d="M0 -31V-' + length + '"/>';
+}).join('');
+const back = `<svg viewBox="0 0 130 220" aria-hidden="true" class="card-back">
+  <g stroke="#f1d59e" fill="none">
+    <rect x="5" y="5" width="120" height="210" rx="7" stroke-width="1.4"/>
+    <path d="M10 28Q28 28 28 10H102Q102 28 120 28V192Q102 192 102 210H28Q28 192 10 192Z" opacity=".75"/>
+    <g transform="translate(65 110)">
+      <ellipse rx="50" ry="79" opacity=".65"/>
+      <ellipse rx="46" ry="75" stroke-dasharray="1 4" stroke-linecap="round"/>
+      <g stroke-width=".85" transform="scale(.88 1.16)">${engraving}</g>
+      <circle r="29" opacity=".58"/>
+      <path d="M-29 0Q0-30 29 0Q0 30-29 0Z" stroke-width="1.7"/>
+      <circle r="12" fill="#f5d494"/><circle r="6" stroke="none" fill="#201838"/>
+      <circle cx="3" cy="-3" r="2" stroke="none" fill="white"/>
+      <path fill="#fae1a5" d="M0-95Q1-87 8-86Q1-85 0-77Q-1-85-8-86Q-1-87 0-95M0 95Q1 87 8 86Q1 85 0 77Q-1 85-8 86Q-1 87 0 95"/>
+      <path d="M-49-94l4-4 4 4-4 4ZM41-94l4-4 4 4-4 4ZM-49 94l4-4 4 4-4 4ZM41 94l4-4 4 4-4 4Z"/>
+    </g>
+  </g>
+</svg>`;
 function face(card) {
-  const [name, bg, , symbol] = card || [
-    '✦',
-    '#2e244f',
-    '',
-    '<path d="M-33 0 Q0 -37 33 0 Q0 37 -33 0Z"/><circle r="11"/><circle r="4" fill="#ffedb4"/>',
-  ];
-  const ink = card ? '#342953' : '#ffe7a9';
+  const [name, bg, , symbol] = card;
+  const ink = '#342953';
   return (
     '<svg viewBox="0 0 130 220" aria-hidden="true"><rect width="130" height="220" fill="' +
     bg +
@@ -324,7 +340,9 @@ function shuffle() {
     drawn = [];
   fan.replaceChildren();
   fan.parentElement.classList.add('inviting');
-  status.textContent = 'Pick three tarot cards to reveal your reading.';
+  const marks = document.querySelectorAll('.draw-count i');
+  marks.forEach((mark) => mark.classList.remove('filled'));
+  status.textContent = 'Choose three cards.';
   cards.forEach((card, i) => {
     const button = document.createElement('button');
     button.className = 'tarot';
@@ -332,15 +350,16 @@ function shuffle() {
     button.setAttribute('aria-pressed', 'false');
     button.style.setProperty('--angle', (i - 2) * 11 + 'deg');
     button.style.setProperty('--lift', (i - 2) ** 2 * 5 + '%');
-    button.innerHTML = face() + face(card);
+    button.innerHTML = back + face(card);
     button.onclick = () => {
       if (drawn.includes(card) || drawn.length >= 3) return;
       fan.parentElement.classList.remove('inviting');
+      marks[drawn.length].classList.add('filled');
       drawn.push(card);
       button.setAttribute('aria-label', card[0]);
       button.setAttribute('aria-pressed', 'true');
       status.textContent =
-        drawn.length === 3 ? reflection(drawn) : card[0] + (drawn.length === 1 ? ' · Pick two more cards' : ' · Pick one more card');
+        drawn.length === 3 ? reflection(drawn) : card[0] + (drawn.length === 1 ? ' · Choose two more' : ' · One more card');
       if (drawn.length === 3)
         fan.querySelectorAll('[aria-pressed=false]').forEach((b) => (b.disabled = true));
     };
