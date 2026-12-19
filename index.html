@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="assets/ks.svg" /><title>Karson Sun · Selected Work</title>
   <link rel="stylesheet" href="style.css?v=15" />
-  <link rel="stylesheet" href="edition.css?v=10" />
+  <link rel="stylesheet" href="edition.css?v=11" />
   <body id="top">
     <header>
       <a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
@@ -254,16 +254,37 @@
                     alt="Eggs, tomatoes, spinach and feta in the fridge"
                   />
                 </div>
-                <span aria-hidden="true">↔</span
-                ><input
+                <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <clipPath id="fridge-edge" clipPathUnits="objectBoundingBox">
+                      <path transform="scale(.01)" />
+                    </clipPath>
+                  </defs>
+                  <path class="seam-line" vector-effect="non-scaling-stroke" />
+                </svg>
+                <span class="grip" aria-hidden="true">
+                  <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M28 12H4m9-9-9 9 9 9" />
+                  </svg>
+                </span>
+                <input
                   type="range"
                   id="reveal"
                   min="0"
                   max="100"
-                  value="32"
-                  aria-label="Compare fridge photo with generated meal"
+                  value="82"
+                  aria-label="Compare fridge photo with generated meal" aria-describedby="recipe-instruction"
                 />
-                <div class="dishlabels">Fridge photo <b>Generated recipe</b></div>
+                <div class="dishlabels">
+                  <div class="fridge-hint">
+                    <b>Dinner from one photo.</b>
+                    <small id="recipe-instruction">Drag left to reveal the AI recipe</small>
+                  </div>
+                  <div class="meal-hint" aria-hidden="true">
+                    <b>Spinach &amp; feta skillet</b>
+                    <small>Generated recipe</small>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -327,8 +348,14 @@
             </div>
             <div class="experiment">
               <div class="oracle">
-                <div class="fan"></div>
-                <p role="status">Choose three cards for a sample reflection.</p>
+                <div class="deck-stage">
+                  <div class="fan" role="group" aria-label="Choose three tarot cards"></div>
+                  <svg class="draw-cue" viewBox="0 0 52 56" aria-hidden="true">
+                    <circle cx="19" cy="13" r="10" fill="none" stroke="#ffe8ae" stroke-width="2"/>
+                    <path d="M17 34V13a3.5 3.5 0 0 1 7 0v12a3.5 3.5 0 0 1 7 0v2a3.5 3.5 0 0 1 7 0v3a3.5 3.5 0 0 1 7 0v6q0 6-5 13H22L8 34q-3-5 2-6 2-1 7 6Z" fill="#fffdf7" stroke="#302452" stroke-linejoin="round" stroke-width="2"/>
+                  </svg>
+                </div>
+                <p role="status">Pick three tarot cards to reveal your reading.</p>
                 <button class="again">Shuffle deck ↻</button>
               </div>
             </div>
@@ -452,6 +479,6 @@
       <a href="https://github.com/Karson421">GitHub profile ↗</a>
       <a href="https://github.com/Karson421/portfolio">Portfolio on GitHub ↗</a><a href="#top">Back to top ↑</a>
     </footer>
-    <script type="module" src="site.js?v=20"></script>
+    <script type="module" src="site.js?v=21"></script>
   </body>
 </html>

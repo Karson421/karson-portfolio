@@ -239,9 +239,23 @@ view.onclick = () => {
 };
 
 const compare = $('#reveal');
+const dish = $('.dish');
+const edge = $('#fridge-edge path');
+const seam = $('.seam-line');
+dish.classList.add('ready');
 compare.oninput = () => {
-  $('.dish').style.setProperty('--cut', compare.value + '%');
-  compare.setAttribute('aria-valuetext', compare.value + '% fridge photo');
+  const x = compare.valueAsNumber;
+  const bend = Math.min(10, x, 100 - x);
+  // The crop and the visible line share a curve, passing through the handle at 50%.
+  const curve = 'M' + x + ' 0 C' + (x - bend) + ' 19 ' + (x + bend) +
+    ' 31 ' + x + ' 50 S' + (x + bend) + ' 81 ' + x + ' 100';
+  edge.setAttribute('d', curve + ' H0 V0 Z');
+  seam.setAttribute('d', curve);
+  dish.style.setProperty('--cut', x + '%');
+  dish.style.setProperty('--hint', ease((x - 47) / 29));
+  dish.style.setProperty('--meal', ease((53 - x) / 28));
+  dish.classList.toggle('showing-meal', x < 50);
+  compare.setAttribute('aria-valuetext', x + '% fridge photo, ' + (100 - x) + '% generated recipe');
 };
 compare.oninput();
 
@@ -309,7 +323,8 @@ function shuffle() {
     status = $('.oracle p'),
     drawn = [];
   fan.replaceChildren();
-  status.textContent = 'Choose three cards for a sample reflection.';
+  fan.parentElement.classList.add('inviting');
+  status.textContent = 'Pick three tarot cards to reveal your reading.';
   cards.forEach((card, i) => {
     const button = document.createElement('button');
     button.className = 'tarot';
@@ -320,11 +335,12 @@ function shuffle() {
     button.innerHTML = face() + face(card);
     button.onclick = () => {
       if (drawn.includes(card) || drawn.length >= 3) return;
+      fan.parentElement.classList.remove('inviting');
       drawn.push(card);
       button.setAttribute('aria-label', card[0]);
       button.setAttribute('aria-pressed', 'true');
       status.textContent =
-        drawn.length === 3 ? reflection(drawn) : card[0] + ' · ' + drawn.length + ' of 3';
+        drawn.length === 3 ? reflection(drawn) : card[0] + (drawn.length === 1 ? ' · Pick two more cards' : ' · Pick one more card');
       if (drawn.length === 3)
         fan.querySelectorAll('[aria-pressed=false]').forEach((b) => (b.disabled = true));
     };

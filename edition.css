@@ -31,8 +31,7 @@ nav a:hover {
 }
 .eduhead,
 .degree,
-.turn,
-.dishlabels {
+.turn {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -180,7 +179,7 @@ nav a:hover {
   aspect-ratio: 1.15;
   overflow: hidden;
   border-radius: 48% 48% 4px 4px;
-  --cut: 32%;
+  --cut: 82%;
   box-shadow: 0 32px 55px -35px #182e2470;
 }
 .dish img,
@@ -199,38 +198,38 @@ nav a:hover {
 .before img {
   object-position: 23% center;
 }
-.dish span {
-  position: absolute;
-  top: 53%;
-  left: var(--cut);
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: #fff;
-  color: black;
-  font-size: 22px;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 2px 15px #0003;
+.dish.ready .before {clip-path:url(#fridge-edge)}
+.seam {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
 }
-.dish span:before,
-.dish span:after {
-  content: '';
-  position: absolute;
-  width: 2px;
-  height: 80vh;
-  background: white;
-  bottom: 100%;
+.seam-line {fill:none;stroke:white;stroke-width:2}
+.grip {
+  position:absolute;
+  top:50%;
+  left:clamp(24px,var(--cut),100% - 24px);
+  translate:-50% -50%;
+  border-radius:50%;
+  background:white;
+  color:#143629;
+  width:clamp(44px,10%,56px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  box-shadow:0 3px 16px #10201238;
+  z-index:1;
 }
-.dish span:after {
-  bottom: auto;
-  top: 100%;
-}
+.grip svg {width:57%}
+.showing-meal .grip {rotate:180deg}
+.dish:active .grip {scale:.95}
 .dish input {
   margin: 0;
   opacity: 0;
   cursor: ew-resize;
+  touch-action:pan-y pinch-zoom;
   z-index: 2;
 }
 .dish:focus-within {
@@ -238,16 +237,49 @@ nav a:hover {
   outline-offset: 6px;
 }
 .dishlabels {
-  position: absolute;
-  inset: auto 0 0;
-  color: white;
-  background: linear-gradient(transparent, #0009);
-  padding: 54px 5% 4%;
-  font-size: 14px;
+  position:absolute;
+  inset:auto 0 0;
+  display:grid;
+  color:white;
+  padding:14% 6% 6%;
+  background:linear-gradient(transparent,rgba(9,22,14,.87));
+  pointer-events:none;
 }
-.dishlabels b {
-  font-weight: 450;
+.dishlabels > div {grid-area:1/1}
+.dishlabels b {display:block;font:italic 400 clamp(24px,2.6vw,38px)/1.12 Editorial,serif;letter-spacing:-.045em}
+.dishlabels small {display:block;margin-top:5px;font-size:clamp(13px,1.1vw,16px);font-weight:500}
+.fridge-hint {opacity:var(--hint,1);translate:calc((var(--hint,1) - 1)*22px) 0}
+.meal-hint {opacity:var(--meal,0);text-align:right;translate:calc((1 - var(--meal,0))*22px) 0}
+.deck-stage {position:relative}
+.draw-cue {
+  position:absolute;
+  left:50%;
+  top:51%;
+  width:clamp(38px,11%,58px);
+  rotate:-15deg;
+  translate:-35% 0;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 6px #24104242);
 }
+.deck-stage:not(.inviting) .draw-cue {display:none}
+.draw-cue circle {transform-origin:19px 13px}
+.oracle .inviting + p {
+  font:italic 400 clamp(23px,2.1vw,34px)/1.15 Editorial,serif;
+  letter-spacing:-.035em;
+  min-height:0;
+  max-width:22ch;
+  margin-bottom:20px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.still) .dish:not(:active) .grip svg {animation:beckon 3.4s ease-in-out infinite}
+  body:not(.still) .inviting .tarot:nth-child(3):not(:hover) {animation:offer 3.6s ease-in-out infinite}
+  body:not(.still) .inviting .draw-cue {animation:point 3.6s ease-in-out infinite}
+  body:not(.still) .inviting .draw-cue circle {animation:ripple 3.6s ease-out infinite}
+}
+@keyframes beckon {0%,35%,100%{transform:none} 15%{transform:translateX(-15%)} 24%{transform:translateX(4%)}}
+@keyframes offer {0%,30%,100%{transform:none} 14%{transform:translateY(-6%)} 23%{transform:translateY(-2%)}}
+@keyframes point {0%,32%,100%{transform:none} 14%{transform:translateY(-23%) scale(.95)}}
+@keyframes ripple {0%,12%{opacity:0;transform:scale(.65)} 15%{opacity:1} 33%,100%{opacity:0;transform:scale(1.65)}}
 .oracle {
   text-align: center;
 }
@@ -557,10 +589,7 @@ nav a:hover {
   .eduhead a {
     font-size: 13px;
   }
-  .dish span {
-    width: 38px;
-    height: 38px;
-  }
+
   .dishlabels {
     font-size: 12px;
   }
@@ -866,6 +895,11 @@ body:not(.still) .issue {
 }
 .grades tr > :nth-child(n + 3) {
   text-align: right;
+}
+.grades tr > :last-child {
+  text-align:left;
+  width:4.2em;
+  padding-left:.65em;
 }
 .grades td:last-child {
   font-weight: 625;
@@ -1228,7 +1262,9 @@ body:not(.still) #about {
   .about-intro .sculpture {width:46%}
 }
 .result {display:inline-block;line-height:1.2;transform-origin:right center;--lift:0.065}
-.grades .result {font-size:1.12em;font-weight:690;--lift:0.13}
+/* Leave room for the final glyph when WebKit clips a gradient to tightly tracked text. */
+.degree .result {padding:.07em .14em .09em .055em;margin:-.07em -.14em -.09em -.055em;letter-spacing:-.052em}
+.grades .result {transform-origin:left center;padding-inline:.07em;margin-inline:-.07em;font-size:1.12em;font-weight:690;--lift:0.13}
 @supports (background-clip:text) or (-webkit-background-clip:text) {
   body:not(.still) .result {
     background-image:linear-gradient(112deg,#005d83,#264adb 16%,#8913ae 30%,#cc1458 43%,#b94c04 53%,#007564 66%,#1248c9 81%,#9c189a);
