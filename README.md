@@ -6,7 +6,7 @@ Explore three university team projects through live applications, interactive ca
 
 | Live application | Technology | Explore |
 | --- | --- | --- |
-| [Tavöla](https://tavola-20-89-97-249.sslip.io/) | React Native · Expo · TypeScript · ASP.NET Core 10 · PostgreSQL | [Case study](https://karson421.github.io/karson-portfolio/work/larder/) · [GitHub](https://github.com/Karson421/tavola) |
+| [Tavöla](https://tavola-20-89-97-249.sslip.io/) | React Native · Expo · TypeScript · ASP.NET Core 10 · PostgreSQL | [Case study](https://karson421.github.io/karson-portfolio/work/tavola/) · [GitHub](https://github.com/Karson421/tavola) |
 | [ArcanaVerse](https://arcanaverse-20-89-97-249.sslip.io/) | React · Vite · ASP.NET Core 10 · SQLite | [Case study](https://karson421.github.io/karson-portfolio/work/arcanaverse/) · [GitHub](https://github.com/Karson421/arcanaverse) |
 | [Pinkbook](https://pinkbook-20-89-97-249.sslip.io/) | SvelteKit · Express · Node.js · SQLite | [Case study](https://karson421.github.io/karson-portfolio/work/pinkbook/) · [GitHub](https://github.com/Karson421/pinkbook) |
 

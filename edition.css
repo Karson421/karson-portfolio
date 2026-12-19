@@ -102,8 +102,8 @@ nav a:hover {
   background: var(--paper);
   overflow: clip;
 }
-#larder,
-.study.larder {
+#tavola,
+.study.tavola {
   --paper: #e2ecdf;
   --inkColor: #143629;
   --tone: #426453;
@@ -604,9 +604,9 @@ nav a:hover {
   }
 }
 
-#larder h3,
-.study.larder h1 {
-  view-transition-name: larder;
+#tavola h3,
+.study.tavola h1 {
+  view-transition-name: tavola;
 }
 #arcana h3,
 .study.arcana h1 {
@@ -922,7 +922,7 @@ body:not(.still) .issue {
   max-height: 100%;
   object-fit: contain;
 }
-.study .opening #larder .shot:nth-child(4) img:first-child {
+.study .opening #tavola .shot:nth-child(4) img:first-child {
   width: auto;
   max-height: 95%;
 }
