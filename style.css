@@ -210,3 +210,33 @@ details a{display:inline-block;margin-bottom:20px;text-decoration:underline;text
 }
 @media(max-width:365px){.reel{display:flex;margin:0}.mark{font-size:16px}nav{gap:10px}}
 .compact .project{row-gap:10px}.compact .story .stack{align-self:start}.compact .story h4{align-self:center}.compact .project .showcase{width:100%}
+
+/* A pair of drifting light trails for screens without a precise pointer. */
+@media not all and (pointer:fine) {
+  .hero {overflow:hidden}
+  .hero::before,.hero::after {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    pointer-events:none;
+    width:min(94vw,55svh);
+    aspect-ratio:11/6;
+    background:url(assets/prism.svg) center/contain no-repeat;
+    opacity:var(--ink,1);
+    transform:rotate(var(--angle));
+  }
+  .hero::before {right:max(-18vw,-10svh);top:12%;--angle:-19deg}
+  .hero::after {left:max(-18vw,-10svh);bottom:10%;--angle:162deg;filter:hue-rotate(-38deg)}
+  .still .hero::before,.still .hero::after {opacity:.72}
+}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  body:not(.still) .hero::before,body:not(.still) .hero::after {
+    animation:drift 9s ease-in-out infinite alternate;
+  }
+  body:not(.still) .hero::after {animation-delay:-5s;animation-duration:12s}
+  header.docked + main .hero::before,header.docked + main .hero::after {visibility:hidden}
+}
+@keyframes drift {
+  from {transform:rotate(var(--angle)) scale(.95)}
+  to {transform:rotate(calc(var(--angle) + 14deg)) translateX(-12%) scale(1.09)}
+}

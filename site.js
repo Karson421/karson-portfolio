@@ -29,7 +29,7 @@ try {
 let loaded = false;
 function sync() {
   window.still = reduced.matches || preference;
-  $('#motion').hidden = reduced.matches || !fine.matches;
+  $('#motion').hidden = reduced.matches;
   $('#motion').innerHTML = '<b></b> Motion ' + (window.still ? 'off' : 'on');
   $('#motion').setAttribute('aria-pressed', String(!window.still));
   document.body.classList.toggle('still', window.still);
