@@ -51,7 +51,7 @@ $('#motion').onclick = () => {
 };
 // The name stays in document order. The header takes over at exactly the same scale.
 const hero = $('.hero'),
-  stage = $('.stage'),
+  about = $('#about'),
   title = $('h1'),
   mark = $('.mark');
 const bio = $('.identity p'),
@@ -74,24 +74,31 @@ function measure() {
     y: to.top - from.top + hero.getBoundingClientRect().top,
     ratio: parseFloat(getComputedStyle(mark).fontSize) / parseFloat(getComputedStyle(title).fontSize),
     height: hero.offsetHeight,
-    hold: stage.offsetHeight - hero.offsetHeight,
+    bar: header.offsetHeight,
   };
   renderScroll();
 }
 function renderScroll() {
   scheduled = false;
-  const { x, y, ratio, height, hold } = geometry;
+  const { x, y, ratio, height, bar } = geometry;
   const offset = Math.max(0, scrollY);
-  const p = window.still ? 0 : ease((offset - height * 0.105) / (height * 0.68));
+  // Let the introduction follow the moving name without a second scroll pause.
+  const end = Math.min(height * 0.69, height * 0.82 - bar);
+  const start = height * 0.07;
+  const p = window.still ? 0 : ease((offset - start) / Math.max(1, end - start));
+  const reveal = ease(offset / (height * 0.38));
+  about.style.setProperty('--intro-shift', window.still ? '0px' : (18 * (1 - reveal)) + 'svh');
   const dock = window.still ? offset > height * 0.7 : p >= 1;
   const intro = window.still ? 1 : 1 - ease(offset / (height * 0.27));
   const scale = 1 - (1 - ratio) * p;
   title.style.transform =
-    'translate3d(' + x * p + 'px,' + (y * p + Math.max(0, offset - hold)) + 'px,0) scale(' + scale + ')';
+    'translate3d(' + x * p + 'px,' + (y * p + (window.still ? 0 : Math.min(offset, height))) + 'px,0) scale(' + scale + ')';
   title.style.opacity = dock ? '0' : '1';
   mark.style.visibility = dock ? 'visible' : 'hidden';
   bio.style.opacity = cue.style.opacity = intro;
-  bio.style.transform = 'translateY(' + -18 * (1 - intro) + 'px)';
+  // Keep the subtitle below the moving title until it has faded out.
+  const subtitleY = window.still ? 0 : Math.min(offset, height) + y * p;
+  bio.style.transform = 'translateY(' + subtitleY + 'px)';
   cue.style.visibility = intro < 0.05 ? 'hidden' : 'visible';
   if (!window.still && offset < height * 2.6)
     lines.style.transform = 'rotate(' + (offset / height - 1.25) * 39 + 'deg)';
@@ -131,6 +138,17 @@ highlight();
 document.fonts.ready.then(measure);
 reduced.onchange = fine.onchange = sync;
 sync();
+
+// One quiet sweep per visit, only once the GPA is easy to see.
+if ('IntersectionObserver' in window) {
+  const score = $('.degree strong');
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < 0.9) return;
+    if (!window.still) score.classList.add('highlight-score');
+    observer.disconnect();
+  }, { threshold: 0.9, rootMargin: '0px 0px -18% 0px' });
+  observer.observe(score);
+}
 
 // Keep the controls stationary. Move the two product layers at different speeds.
 function paintScenes() {
@@ -382,7 +400,7 @@ for (const project of document.querySelectorAll('#work .project')) {
     preview = project.querySelector('.preview'),
     label = trigger.dataset.feature;
   const nav = project.querySelector('.peek');
-  const link = project.querySelector('.study-link');
+  const link = project.querySelector('.details-link');
   preview.id = project.id + '-interface';
   nav.id = project.id + '-screens';
   trigger.setAttribute('aria-controls', preview.id + ' ' + nav.id);

@@ -4,9 +4,9 @@
   <link rel="icon" type="image/png" href="../../assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
   <title>ArcanaVerse · Karson Sun</title
-  ><link rel="stylesheet" href="../../style.css?v=12" /><link
+  ><link rel="stylesheet" href="../../style.css?v=14" /><link
     rel="stylesheet"
-    href="../../edition.css?v=6"
+    href="../../edition.css?v=8"
   />
   <body class="study arcana">
     <header class="docked">
@@ -15,12 +15,13 @@
     <main>
       <section class="opening">
         <div class="case-intro">
-          <small>Case study　 /　 02</small>
+          <small>Project details　 /　 02</small>
           <h1>ArcanaVerse</h1>
           <p>Streaming a three-card reading</p>
+          <p class="contribution">I built the card selection flow and fixed how React displays a live reading.</p>
           <p class="stack">React · ASP.NET Core · Server-sent events</p>
           <div class="study-actions">
-            <a class="live-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo — ArcanaVerse (opens in a new tab)">Live Demo <span aria-hidden="true">↗</span></a>
+            <a class="live-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — ArcanaVerse (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
             <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
             ><a class="link" href="https://github.com/Karson421/arcanaverse"
               >GitHub <span>↗</span></a
@@ -67,12 +68,9 @@
         </article>
       </section>
       <section class="chapter" id="role">
-        <h2>My part</h2>
+        <h2>My role</h2>
         <div>
-          <p>
-            I worked on selecting cards and displaying readings. In the showcase I also fixed a streaming
-            bug that could leave the reading almost empty.
-          </p>
+          <p>I worked on card selection and the reading screen. In the portfolio edition, I traced an early error message to a mismatch between the loading state in the React hook and the field the page read. I also added a guard so a second tap cannot start another request while the first is running.</p>
           <small>University team project · Portfolio edition</small>
         </div>
       </section>
@@ -106,34 +104,16 @@
       <section class="chapter">
         <h2>Engineering</h2>
         <div>
-          <p>
-            One card name appeared and then the reading stopped. The connection was healthy. The parser
-            was losing multiline text and the completion callback could save stale state.
-          </p>
+          <p>A single update can arrive in several network packets. The original reader could lose part of a paragraph or save an incomplete answer.</p>
           <details>
-            <summary>What shapes the live reading?</summary>
-            <p>
-              The API looks up the signed-in profile and resolves the selected card IDs to names. It
-              combines those details with the exact wording of the question in one prompt.
-            </p>
-            <a
-              href="https://github.com/Karson421/arcanaverse/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/backend/Api/Services/Implementations/FortuneService.cs#L170-L245"
-              >See how the prompt is built ↗</a
-            >
-            <p>
-              As the model writes, ASP.NET Core flushes each piece over an open HTTP connection. React
-              can display the first lines while the rest of the reading is still arriving.
-            </p>
-            <a
-              href="https://github.com/Karson421/arcanaverse/blob/5784debde851f6adfb5c9cc98a9a7834bbc42c63/backend/Api/Controllers/V1/FortunesController.cs#L95-L138"
-              >Follow the response stream ↗</a
-            >
+            <summary>How does the reader handle partial responses?</summary>
+            <p>The API sends each text fragment as JSON inside a server-sent event. React keeps unfinished events between reads and displays each complete fragment as it arrives.</p>
+            <a href="https://github.com/Karson421/arcanaverse/blob/b6305c60caf1221654c627be1444dd05e2b632d7/frontend/src/hooks/useFortuneStream.js">Follow the response in React ↗</a>
+            <p>The client saves the accumulated answer when the stream ends. While it waits for the first words, it shows a progress indicator and ignores repeat submissions.</p>
+            <a href="https://github.com/Karson421/arcanaverse/blob/b6305c60caf1221654c627be1444dd05e2b632d7/frontend/src/__tests__/fortuneStream.test.jsx">Read the regression tests ↗</a>
           </details>
-          <h3>Verification</h3>
-          <p>
-            Two regression tests split legacy Markdown and JSON events one byte at a time, including an
-            accented character. Both check the displayed text and the saved answer.
-          </p>
+          <h3>Regression tests</h3>
+          <p>Two tests split Markdown and JSON responses one byte at a time, including an accented character. A third checks that two rapid taps send one request and the first text appears before the stream ends.</p>
         </div>
       </section>
 

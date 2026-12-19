@@ -17,11 +17,11 @@ nav a:hover,footer a:hover{color:#666;text-decoration:underline;text-underline-o
 .mark,h1{font-weight:535;line-height:1;letter-spacing:-.059em;font-variation-settings:'opsz' 32;white-space:nowrap;color:#121214}
 .mark{font-size:24px}
 header:not(.docked) .mark{letter-spacing:-.059em}
-.stage{height:122svh}
-.hero{position:sticky;top:0;height:100svh;display:grid;place-items:center;isolation:isolate}
+.stage{height:100svh}
+.hero{position:relative;height:100svh;display:grid;place-items:center;isolation:isolate}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;mix-blend-mode:multiply;z-index:-1;filter:opacity(var(--ink,1))}
 .still canvas{display:none}
-.still .stage{height:100svh}
+
 .identity{text-align:center;transform:translateY(-1.7svh)}
 h1{font-size:min(13.5vw,225px);transform-origin:left top;will-change:transform}
 .identity p{font-size:clamp(20px,2vw,34px);letter-spacing:-.04em;font-weight:430;color:#535356;margin-top:clamp(16px,2.4vh,32px)}
@@ -189,7 +189,7 @@ details a{display:inline-block;margin-bottom:20px;text-decoration:underline;text
 .compact .story h4{font-size:17px;color:#636367;align-self:start}
 .compact .story .stack{grid-column:2;grid-row:3;margin:0}
 .compact .case{display:block;grid-column:3;grid-row:1/4;text-align:right;min-height:44px}
-.compact .case:hover{text-decoration:underline}
+.compact .case a:hover{text-decoration:underline}
 .compact :is(.actions,.strip.ready,.caption,.story>small,.story>p:not(.stack),details){display:none}
 @media(max-width:980px){
 .label{display:flex;flex-wrap:wrap;align-items:center;gap:12px}

@@ -9,15 +9,18 @@
   <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="icon" type="image/png" href="assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="assets/ks.svg" /><title>Karson Sun · Selected Work</title>
-  <link rel="stylesheet" href="style.css?v=13" />
-  <link rel="stylesheet" href="edition.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="edition.css?v=8" />
   <body id="top">
     <header>
       <a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
       <nav>
-        <a href="#about">About</a><a class="gh" href="#education">Education</a><a href="#work">Work</a
-        ><a class="gh" href="#play">Playground</a>
-        <a class="gh" href="https://github.com/Karson421">GitHub ↗</a><a href="#contact">Contact</a>
+        <a class="gh" href="#about">About</a>
+        <a class="gh" href="#education">Education</a>
+        <a href="#work">Work</a>
+        <a href="profile.html">Résumé</a>
+        <a class="gh" href="https://github.com/Karson421">GitHub ↗</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
     <main>
@@ -50,17 +53,17 @@
           <div class="sculpture" aria-hidden="true"><svg viewBox="-200 -200 400 400"></svg></div>
         </div>
         <div class="portrait">
-          <h2 class="eyebrow">About me</h2>
-          <p class="lead">I build software for <em>everyday decisions.</em></p>
-          <p>
-            I’m Karson, an IT graduate from the University of Auckland. I like solving the small problems that make a big difference to someone using an app. In Tavöla, for example, you can start cooking while the recipe photo is still loading.
-          </p>
-          <p>
-            I build React and React Native interfaces and the .NET APIs behind them. I’m looking for
-            graduate frontend and full-stack roles in New Zealand.
-          </p>
-          <a class="link" href="#work">Explore my work <span>↓</span></a>
-          <a class="education-jump link" href="#education">Education ↓</a> <a class="link reel" href="profile.html">Résumé ↗</a>
+          <h2 class="eyebrow">About me · New Zealand</h2>
+          <p class="lead">I build web and mobile apps with <em>React and .NET.</em></p>
+          <p>I’m Karson, a University of Auckland graduate with a Master of Information Technology
+            and First Class Honours. I’m looking for a graduate frontend or full-stack role in New Zealand.</p>
+          <p>During my software development internship, I worked in a team of four on Tavöla.
+            I integrated image recognition so people could turn a photo of their fridge into recipes.</p>
+          <div class="bio-links">
+            <a class="link" href="#education">Education ↓</a>
+            <a class="link" href="#work">Selected work ↓</a>
+            <a class="link" href="profile.html">Résumé ↗</a>
+          </div>
         </div>
       </section>
       <section id="education">
@@ -153,7 +156,6 @@
               </tr>
             </tbody>
           </table>
-          <p>ACADINT A01 · Academic Integrity Course · Completed (non-credit)</p>
         </details>
       </section>
       <section id="work">
@@ -166,23 +168,22 @@
         </div>
         <article class="project" id="tavola">
           <div class="story">
-            <small>01　 /　 Mobile + web　 /　 AI meal planning</small>
+            <small>01　 /　 Industry internship · Team of four</small>
             <h3><a href="work/tavola/">Tavöla</a></h3>
-            <h4>Cook what you have.</h4>
-            <p>
-              A photo of the fridge becomes a recipe and a place on the weekly plan. Use fresh
-              ingredients before they go to waste.
-            </p>
-            <p class="stack">React Native · Expo · ASP.NET Core · Vision AI</p>
+            <h4>From fridge to meal plan</h4>
+            <p>I integrated image recognition so a fridge photo becomes a recipe. The weekly planner helps people use fresh ingredients before they go to waste.</p>
+            <p class="stack">React Native · TypeScript · ASP.NET Core</p>
             <div class="actions">
-              <a class="study-link" href="work/tavola/">View case study <span>↗</span></a
-              ><button class="try" aria-expanded="false" data-feature="Show fridge">Show interface</button>
-              <div class="project-links"><a class="live-demo" href="https://tavola-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo — Tavöla (opens in a new tab)">Live Demo <span aria-hidden="true">↗</span></a>
-                <a class="project-git" href="https://github.com/Karson421/tavola">GitHub ↗</a></div>
+              <a class="live-demo" href="https://tavola-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Tavöla (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
+              <a class="details-link" href="work/tavola/">Project details <span>↗</span></a>
+              <div class="project-links">
+                <button class="try" aria-expanded="false" data-feature="Show fridge">Show interface</button>
+                <a class="project-git" href="https://github.com/Karson421/tavola">GitHub ↗</a>
+              </div>
             </div>
           </div>
           <div class="scene">
-            <a class="preview" hidden href="work/tavola/" aria-label="Open Tavöla case study"
+            <a class="preview" hidden href="work/tavola/" aria-label="Open Tavöla project page"
               ><img
                 src="assets/tavola.jpg?v=2"
                 alt="Tavöla recipe library and fridge photo upload"
@@ -254,29 +255,28 @@
             </div>
           </div>
           <a class="listthumb" href="work/tavola/"
-            ><img loading="lazy" src="assets/tavola.jpg?v=2" alt="Tavöla case study"
+            ><img loading="lazy" src="assets/tavola.jpg?v=2" alt="Tavöla project page"
           /></a>
-          <a class="case" href="work/tavola/">View case study ↗</a>
+          <div class="case"><a class="index-demo" href="https://tavola-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Tavöla (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a><a href="work/tavola/">Project details ↗</a></div>
         </article>
         <article class="project" id="arcana">
           <div class="story">
-            <small>02　 /　 Web　 /　 Streaming AI</small>
+            <small>02　 /　 Web · Streaming AI</small>
             <h3><a href="work/arcanaverse/">ArcanaVerse</a></h3>
             <h4>One question. Three cards.</h4>
-            <p>
-              A personal tarot reading shaped by your question, available profile details and the cards
-              you draw. The answer arrives line by line.
-            </p>
+            <p>I built the card selection flow for AI readings based on a question, profile and three cards. I fixed a loading bug so readers see the answer as it arrives.</p>
             <p class="stack">React · ASP.NET Core · Server-sent events</p>
             <div class="actions">
-              <a class="study-link" href="work/arcanaverse/">View case study <span>↗</span></a
-              ><button class="try" aria-expanded="false" data-feature="Show cards">Show interface</button>
-              <div class="project-links"><a class="live-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo — ArcanaVerse (opens in a new tab)">Live Demo <span aria-hidden="true">↗</span></a>
-                <a class="project-git" href="https://github.com/Karson421/arcanaverse">GitHub ↗</a></div>
+              <a class="live-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — ArcanaVerse (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
+              <a class="details-link" href="work/arcanaverse/">Project details <span>↗</span></a>
+              <div class="project-links">
+                <button class="try" aria-expanded="false" data-feature="Show cards">Show interface</button>
+                <a class="project-git" href="https://github.com/Karson421/arcanaverse">GitHub ↗</a>
+              </div>
             </div>
           </div>
           <div class="scene">
-            <a class="preview" hidden href="work/arcanaverse/" aria-label="Open ArcanaVerse case study"
+            <a class="preview" hidden href="work/arcanaverse/" aria-label="Open ArcanaVerse project page"
               ><img
                 src="assets/reading.jpg"
                 alt="Personalised interpretation of a three-card spread"
@@ -321,29 +321,28 @@
             </div>
           </div>
           <a class="listthumb" href="work/arcanaverse/"
-            ><img loading="lazy" src="assets/reading.jpg" alt="ArcanaVerse case study"
+            ><img loading="lazy" src="assets/reading.jpg" alt="ArcanaVerse project page"
           /></a>
-          <a class="case" href="work/arcanaverse/">View case study ↗</a>
+          <div class="case"><a class="index-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — ArcanaVerse (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a><a href="work/arcanaverse/">Project details ↗</a></div>
         </article>
         <article class="project" id="pinkbook">
           <div class="story">
-            <small>03　 /　 Web　 /　 Publishing</small>
+            <small>03　 /　 Web · Community publishing</small>
             <h3><a href="work/pinkbook/">Pinkbook</a></h3>
-            <h4>A journal for the curious.</h4>
-            <p>
-              Explore community writing by title, date or author. Follow a conversation, then switch to
-              your own writing space.
-            </p>
+            <h4>A profile for every writer</h4>
+            <p>I built the account screens and user APIs. Writers can choose an avatar or preview their own photo before uploading it.</p>
             <p class="stack">SvelteKit · Node.js · SQLite</p>
             <div class="actions">
-              <a class="study-link" href="work/pinkbook/">View case study <span>↗</span></a
-              ><button class="try" aria-expanded="false" data-feature="Show covers">Show interface</button>
-              <div class="project-links"><a class="live-demo" href="https://pinkbook-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo — Pinkbook (opens in a new tab)">Live Demo <span aria-hidden="true">↗</span></a>
-                <a class="project-git" href="https://github.com/Karson421/pinkbook">GitHub ↗</a></div>
+              <a class="live-demo" href="https://pinkbook-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Pinkbook (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
+              <a class="details-link" href="work/pinkbook/">Project details <span>↗</span></a>
+              <div class="project-links">
+                <button class="try" aria-expanded="false" data-feature="Show covers">Show interface</button>
+                <a class="project-git" href="https://github.com/Karson421/pinkbook">GitHub ↗</a>
+              </div>
             </div>
           </div>
           <div class="scene">
-            <a class="preview" hidden href="work/pinkbook/" aria-label="Open Pinkbook case study"
+            <a class="preview" hidden href="work/pinkbook/" aria-label="Open Pinkbook project page"
               ><img
                 src="assets/stories.jpg"
                 alt="Pinkbook writer’s journal and story search"
@@ -386,18 +385,17 @@
             </div>
           </div>
           <a class="listthumb" href="work/pinkbook/"
-            ><img loading="lazy" src="assets/stories.jpg" alt="Pinkbook case study"
+            ><img loading="lazy" src="assets/stories.jpg" alt="Pinkbook project page"
           /></a>
-          <a class="case" href="work/pinkbook/">View case study ↗</a>
+          <div class="case"><a class="index-demo" href="https://pinkbook-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Pinkbook (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a><a href="work/pinkbook/">Project details ↗</a></div>
         </article>
         <p class="credit">
-          Three university team projects, revisited for this portfolio. Each case study separates my work
-          from the wider system.
+          Each project page covers a university team project, my contribution and the changes I made for this portfolio.
         </p>
       </section>
       <section id="play">
         <div>
-          <small>Playground　 /　 01</small>
+          <small>Playground　 /　 JavaScript + SVG</small>
           <h2>Lines in <em>motion.</em></h2>
           <p>
             One ellipse, drawn many times. Change the angle between each line and watch the shape unfold.
@@ -415,7 +413,7 @@
         ></svg>
       </section>
       <section id="contact">
-        <p>Graduate Software Engineer　 /　 New Zealand</p>
+        <p>Graduate frontend &amp; full-stack roles · New Zealand</p>
         <h2>Let’s <em>talk.</em></h2>
         <div>
           <a id="email" href="mailto:sunkarson@gmail.com">sunkarson@gmail.com</a>
@@ -441,6 +439,6 @@
       <a href="https://github.com/Karson421">GitHub profile ↗</a>
       <a href="https://github.com/Karson421/portfolio">Portfolio on GitHub ↗</a><a href="#top">Back to top ↑</a>
     </footer>
-    <script type="module" src="site.js?v=17"></script>
+    <script type="module" src="site.js?v=18"></script>
   </body>
 </html>

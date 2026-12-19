@@ -4,9 +4,9 @@
   <link rel="icon" type="image/png" href="../../assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
   <title>Pinkbook · Karson Sun</title
-  ><link rel="stylesheet" href="../../style.css?v=12" /><link
+  ><link rel="stylesheet" href="../../style.css?v=14" /><link
     rel="stylesheet"
-    href="../../edition.css?v=6"
+    href="../../edition.css?v=8"
   />
   <body class="study pinkbook">
     <header class="docked">
@@ -15,12 +15,13 @@
     <main>
       <section class="opening">
         <div class="case-intro">
-          <small>Case study　 /　 03</small>
+          <small>Project details　 /　 03</small>
           <h1>Pinkbook</h1>
           <p>Searching and publishing stories</p>
+          <p class="contribution">I built the account screens, user APIs and avatar preview for this publishing app.</p>
           <p class="stack">SvelteKit · Node.js · SQLite</p>
           <div class="study-actions">
-            <a class="live-demo" href="https://pinkbook-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo — Pinkbook (opens in a new tab)">Live Demo <span aria-hidden="true">↗</span></a>
+            <a class="live-demo" href="https://pinkbook-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Pinkbook (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
             <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
             ><a
               class="link"
@@ -64,12 +65,9 @@
         </article>
       </section>
       <section class="chapter" id="role">
-        <h2>My part</h2>
+        <h2>My role</h2>
         <div>
-          <p>
-            My work focused on the account experience and avatar preview. The walkthrough also shows the
-            team’s publishing and discovery tools.
-          </p>
+          <p>I worked on registration, profile editing and the APIs behind those screens. Writers can switch between a preset avatar and their own image before saving. The search and publishing tools shown in the walkthrough were a team effort.</p>
           <small>University team project · Portfolio edition</small>
         </div>
       </section>
@@ -100,35 +98,16 @@
       <section class="chapter">
         <h2>Engineering</h2>
         <div>
-          <p>
-            Readers often want the latest writing by one person. Separating the field to search from the
-            order to display keeps that question easy to express.
-          </p>
+          <p>A writer should be able to change their mind before uploading a photo. The preview runs in the browser. The server handles the file when the writer saves.</p>
           <details>
-            <summary>How does the API build the query?</summary>
-            <p>
-              SQLite receives the search text as a bound value. A fixed map translates sort options into
-              column names, with publication date as the fallback. Readers can change the order while
-              keeping the same matches.
-            </p>
-            <a
-              href="https://github.com/Karson421/pinkbook/blob/e3ef4dba0ee570709f3eea6d4f05def1b9d1d0de/backend/src/data/article-dao.js#L26-L60"
-              >See the query ↗</a
-            >
-            <p>
-              An integration test sends an unknown sort field and checks that the API still returns the
-              seeded articles.
-            </p>
-            <a
-              href="https://github.com/Karson421/pinkbook/blob/e3ef4dba0ee570709f3eea6d4f05def1b9d1d0de/backend/test/showcase-flow.test.js#L86-L90"
-              >Read the test ↗</a
-            >
+            <summary>What happens when a writer changes photos?</summary>
+            <p>Svelte creates a temporary URL for the selected image. It releases that URL when another image replaces it or the component closes.</p>
+            <a href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/frontend/src/lib/components/userComponents/UserAvatarRegister.svelte#L8-L32">See the avatar preview ↗</a>
+            <p>The Node.js upload middleware accepts one file up to 5 MB. It checks the declared image type and assigns a random filename.</p>
+            <a href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/backend/src/middleware/upload-icon-middleware.js">See the upload handler ↗</a>
           </details>
-          <h3>Verification</h3>
-          <p>
-            The repository includes a test that sends an unknown sort field and checks that the API still
-            returns the seeded article collection.
-          </p>
+          <h3>How to check it</h3>
+          <p>Try selecting a photo, then switch to a preset avatar. The preview should change immediately. An oversized image should display a message without replacing the current choice.</p>
         </div>
       </section>
 

@@ -148,25 +148,37 @@
       .other{font-size:.93em}
       .other h3{font-size:1.06em}
       @media print {body{line-height:1.20}h2{margin:.8em 0 .32em} .other{font-size:9.4pt} .other .note{font-size:9pt} }
+      @media screen and (max-width:580px) {
+        header p {text-wrap:balance}
+        nav {margin-bottom:24px}
+        nav a {padding:12px 0}
+        h3 {text-wrap:pretty}
+      }
+      .contacts {display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px}
+      @media screen and (max-width:580px) {
+        .contacts {gap:4px 14px;margin-top:8px}
+      }
     </style>
   </head>
   <body>
     <nav>
-      <a href="./#education">← Portfolio</a><button onclick="window.print()">Print / Save PDF</button>
+      <a href="./#about">← Portfolio</a><button onclick="window.print()">Print / Save PDF</button>
     </nav>
     <header>
       <h1>KARSON SUN</h1>
-      <p class="role">GRADUATE SOFTWARE ENGINEER &nbsp; | &nbsp; FULL-STACK &amp; AI APPLICATIONS</p>
-      <p>
-        New Zealand &nbsp; | &nbsp; <a href="mailto:sunkarson@gmail.com">sunkarson@gmail.com</a> &nbsp; |
-        &nbsp; <a href="https://github.com/Karson421">github.com/Karson421</a>
+      <p class="role">Graduate Software Engineer</p>
+      <p class="contacts">
+        <span>New Zealand</span>
+        <a href="mailto:sunkarson@gmail.com">sunkarson@gmail.com</a>
+        <a href="https://github.com/Karson421">github.com/Karson421</a>
+        <a href="https://karson421.github.io/portfolio/">Portfolio</a>
       </p>
     </header>
     <main>
       <section>
         <h2>Profile</h2>
         <p>
-          University of Auckland IT graduate with First Class Honours. I build React and .NET applications and test the full path from a user action to the API response.
+          University of Auckland graduate with First Class Honours. I build React and .NET applications, from image recognition in a mobile app to live text streaming on the web.
         </p>
       </section>
       <section>
@@ -178,7 +190,7 @@
         </p>
         <p>
           <b>Engineering</b> &nbsp; REST APIs, authentication, server-sent events, regression testing,
-          Git and code review
+          Git, GitHub Actions and Azure
         </p>
       </section>
       <section>
@@ -212,8 +224,7 @@
             Built and tested a three-card flow that combined user questions and profile details with AI readings.
           </li>
           <li>
-            Fixed a streaming bug in the portfolio edition. Added two regression tests that split
-            responses one byte at a time and verify the displayed and saved text.
+            Fixed incomplete readings in the portfolio edition. Added regression tests for split responses, duplicate requests and the first visible text.
           </li>
         </ul>
         <h3>
@@ -285,7 +296,6 @@
             <td>A+</td>
           </tr>
         </table>
-        <p class="note">ACADINT A01 · Academic Integrity Course · Completed (non-credit)</p>
       </section>
       <section class="other">
   <h2>Additional experience</h2>
