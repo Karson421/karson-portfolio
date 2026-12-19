@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Larder · Karson Sun</title
+  <link rel="icon" type="image/png" href="../../assets/ks.png" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
+  <title>Tavöla · Karson Sun</title
   ><link rel="stylesheet" href="../../style.css?v=12" /><link
     rel="stylesheet"
-    href="../../edition.css?v=5"
+    href="../../edition.css?v=6"
   />
   <body class="study larder">
     <header class="docked">
@@ -14,13 +16,13 @@
       <section class="opening">
         <div class="case-intro">
           <small>Case study　 /　 01</small>
-          <h1>Larder</h1>
+          <h1>Tavöla</h1>
           <p>Turning a fridge photo into a meal plan</p>
           <p class="stack">React Native · Expo · ASP.NET Core · Vision AI</p>
           <div class="study-actions">
             <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
             ><a class="link" href="https://github.com/Karson421/larder-showcase"
-              >View source <span>↗</span></a
+              >GitHub <span>↗</span></a
             >
           </div>
           <a class="read-on" href="#role">My contribution ↓</a>
@@ -30,45 +32,48 @@
             <div class="screen">
               <a
                 class="shot"
-                href="../../assets/larder.jpg"
+                href="../../assets/tavola.jpg?v=2"
                 data-caption="Start with what’s already in the fridge."
-                aria-label="Enlarge Larder Discover"
-                ><img loading="lazy" src="../../assets/larder.jpg" alt="Larder — Discover" /><img
+                aria-label="Enlarge Tavöla Discover"
+                ><img loading="lazy" src="../../assets/tavola.jpg?v=2" alt="Tavöla — Discover" /><img
                   class="phone"
                   loading="lazy"
                   src="../../assets/larder-mobile.jpg"
-                  alt="Larder on a phone"
+                  alt="Tavöla on a phone"
               /></a>
               <a
                 class="shot"
                 href="../../assets/fridge.jpg"
                 data-caption="A sample fridge photo and a request to use fresh ingredients first."
-                aria-label="Enlarge Larder Photo"
+                aria-label="Enlarge Tavöla Photo"
                 hidden
-                ><img loading="lazy" src="../../assets/fridge.jpg" alt="Larder — Photo"
+                ><img loading="lazy" src="../../assets/fridge.jpg" alt="Tavöla — Photo"
               /></a>
               <a
                 class="shot"
                 href="../../assets/plan.jpg?v=2"
                 data-caption="A spinach, feta and tomato egg skillet scheduled for 6:30 pm."
-                aria-label="Enlarge Larder Plan"
+                aria-label="Enlarge Tavöla Plan"
                 hidden
-                ><img loading="lazy" src="../../assets/plan.jpg?v=2" alt="Larder — Plan"
+                ><img loading="lazy" src="../../assets/plan.jpg?v=2" alt="Tavöla — Plan"
               /></a>
               <a
                 class="shot"
                 href="../../assets/larder-mobile.jpg"
                 data-caption="Browse recipes on the go."
-                aria-label="Enlarge Larder Mobile"
+                aria-label="Enlarge Tavöla Mobile"
                 hidden
-                ><img loading="lazy" src="../../assets/larder-mobile.jpg" alt="Larder — Mobile"
+                ><img loading="lazy" src="../../assets/larder-mobile.jpg" alt="Tavöla — Mobile"
               /></a>
+              <a class="shot" href="../../assets/tavola-cook.jpg" data-caption="Follow one step at a time. Check quantities or start a timer without leaving the instructions." aria-label="Enlarge Cook screen" hidden>
+                <img loading="lazy" src="../../assets/tavola-cook.jpg" alt="Follow one step at a time. Check quantities or start a timer without leaving the instructions." />
+              </a>
               <span class="expand" aria-hidden="true">＋</span>
             </div>
             <div class="strip">
-              <div class="choices" role="group" aria-label="Larder screens">
+              <div class="choices" role="group" aria-label="Tavöla screens">
                 <button aria-pressed="true">Discover</button><button aria-pressed="false">Photo</button
-                ><button aria-pressed="false">Plan</button><button aria-pressed="false">Mobile</button>
+                ><button aria-pressed="false">Plan</button><button aria-pressed="false">Mobile</button><button aria-pressed="false">Cook</button>
               </div>
             </div>
             <p class="caption" aria-live="polite">Start with what’s already in the fridge.</p>
@@ -150,14 +155,22 @@
 
       <section class="walk">
         <details>
-          <summary>Recorded walkthrough</summary>
+          <summary>From fridge to dinner <small>Watch walkthrough</small></summary>
+          <p class="film-note">Expo sends the photo and preferences to the ASP.NET Core API. Recipe text is ready to use while the dish image loads separately. This recording shows Tavöla under its former name, Larder.</p>
+          <div class="chapters" role="group" aria-label="Video chapters">
+            <button type="button" data-time="0"><time datetime="PT0S">0:00</time> Add a fridge photo</button>
+            <button type="button" data-time="4"><time datetime="PT4S">0:04</time> Set preferences</button>
+            <button type="button" data-time="9"><time datetime="PT9S">0:09</time> Compare recipes</button>
+            <button type="button" data-time="15"><time datetime="PT15S">0:15</time> Open the recipe</button>
+            <button type="button" data-time="19"><time datetime="PT19S">0:19</time> Plan dinner</button>
+          </div>
           <video
             playsinline
             controls
             preload="none"
-            poster="../../assets/larder.jpg"
+            poster="../../assets/tavola.jpg?v=2"
             src="../../assets/larder.mp4?v=2"
-            aria-label="Larder walkthrough"
+            aria-label="Tavöla walkthrough"
           ></video>
           <p class="caption">
             An AI-generated sample fridge photo leads to a spinach, feta and tomato egg skillet. Open the
@@ -180,7 +193,7 @@
       </div>
     </dialog>
 
-    <script type="module" src="../../gallery.js?v=5"></script>
+    <script type="module" src="../../gallery.js?v=6"></script>
     <script>
       const nodes = document.querySelectorAll('[data-node]');
       nodes.forEach(

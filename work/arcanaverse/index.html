@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="../../assets/ks.png" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
   <title>ArcanaVerse · Karson Sun</title
   ><link rel="stylesheet" href="../../style.css?v=12" /><link
     rel="stylesheet"
-    href="../../edition.css?v=5"
+    href="../../edition.css?v=6"
   />
   <body class="study arcana">
     <header class="docked">
@@ -20,7 +22,7 @@
           <div class="study-actions">
             <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
             ><a class="link" href="https://github.com/Karson421/arcanaverse-showcase"
-              >View source <span>↗</span></a
+              >GitHub <span>↗</span></a
             >
           </div>
           <a class="read-on" href="#role">My contribution ↓</a>
@@ -136,7 +138,13 @@
 
       <section class="walk">
         <details>
-          <summary>Recorded walkthrough</summary>
+          <summary>A three-card reading <small>Watch walkthrough</small></summary>
+          <p class="film-note">The question and the selected cards give the model context. The .NET API streams the answer over server-sent events so React can display the reading as it arrives.</p>
+          <div class="chapters" role="group" aria-label="Video chapters">
+            <button type="button" data-time="0"><time datetime="PT0S">0:00</time> Ask a question</button>
+            <button type="button" data-time="6"><time datetime="PT6S">0:06</time> Draw three cards</button>
+            <button type="button" data-time="16"><time datetime="PT16S">0:16</time> Read the live answer</button>
+          </div>
           <video
             playsinline
             controls
@@ -164,7 +172,7 @@
       </div>
     </dialog>
 
-    <script type="module" src="../../gallery.js?v=5"></script>
+    <script type="module" src="../../gallery.js?v=6"></script>
     <script>
       const nodes = document.querySelectorAll('[data-node]');
       nodes.forEach(

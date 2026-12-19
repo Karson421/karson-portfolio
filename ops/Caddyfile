@@ -1,0 +1,46 @@
+(common) {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Frame-Options SAMEORIGIN
+    }
+}
+{$BLOG_HOST} {
+    import common
+    root * /sites/blog
+    @backend path /api/* /images/* /healthz
+    handle @backend {
+        reverse_proxy blog:3030
+    }
+    handle {
+        try_files {path} /200.html
+        file_server
+    }
+}
+{$ARCANA_HOST} {
+    import common
+    root * /sites/arcana
+    @backend path /api/* /healthz
+    handle @backend {
+        reverse_proxy tarot:8080 {
+            flush_interval -1
+        }
+    }
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}
+{$LARDER_HOST} {
+    import common
+    root * /sites/larder
+    @backend path /api/* /healthz
+    handle @backend {
+        reverse_proxy larder:8080
+    }
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}

@@ -7,9 +7,10 @@
     content="Karson Sun — graduate software engineer open to roles in New Zealand. Selected work in mobile apps, AI and web development."
   />
   <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="icon" href="assets/ks.svg" /><title>Karson Sun · Selected Work</title>
+  <link rel="icon" type="image/png" href="assets/ks.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/ks.svg" /><title>Karson Sun · Selected Work</title>
   <link rel="stylesheet" href="style.css?v=12" />
-  <link rel="stylesheet" href="edition.css?v=5" />
+  <link rel="stylesheet" href="edition.css?v=6" />
   <body id="top">
     <header>
       <a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
@@ -52,14 +53,14 @@
           <h2 class="eyebrow">About me</h2>
           <p class="lead">I build software for <em>everyday decisions.</em></p>
           <p>
-            I’m Karson, an IT graduate from the University of Auckland. I like solving the small problems that make a big difference to someone using an app. In Larder, for example, you can start cooking while the recipe photo is still loading.
+            I’m Karson, an IT graduate from the University of Auckland. I like solving the small problems that make a big difference to someone using an app. In Tavöla, for example, you can start cooking while the recipe photo is still loading.
           </p>
           <p>
             I build React and React Native interfaces and the .NET APIs behind them. I’m looking for
             graduate frontend and full-stack roles in New Zealand.
           </p>
           <a class="link" href="#work">Explore my work <span>↓</span></a>
-          <a class="link reel" href="profile.html">Résumé ↗</a>
+          <a class="education-jump link" href="#education">Education ↓</a> <a class="link reel" href="profile.html">Résumé ↗</a>
         </div>
       </section>
       <section id="education">
@@ -160,13 +161,13 @@
           <h2>Selected work</h2>
           <button id="view" hidden aria-pressed="false">Index view</button>
           <div class="index" aria-label="Jump to a project">
-            <a href="#larder">Larder</a><a href="#arcana">ArcanaVerse</a><a href="#pinkbook">Pinkbook</a>
+            <a href="#larder">Tavöla</a><a href="#arcana">ArcanaVerse</a><a href="#pinkbook">Pinkbook</a>
           </div>
         </div>
         <article class="project" id="larder">
           <div class="story">
             <small>01　 /　 Mobile + web　 /　 AI meal planning</small>
-            <h3><a href="work/larder/">Larder</a></h3>
+            <h3><a href="work/larder/">Tavöla</a></h3>
             <h4>Cook what you have.</h4>
             <p>
               A photo of the fridge becomes a recipe and a place on the weekly plan. Use fresh
@@ -176,13 +177,14 @@
             <div class="actions">
               <a class="study-link" href="work/larder/">View case study <span>↗</span></a
               ><button class="try" aria-expanded="false" data-feature="Show fridge">Show interface</button>
+              <a class="project-git" href="https://github.com/Karson421/larder-showcase">GitHub ↗</a>
             </div>
           </div>
           <div class="scene">
-            <a class="preview" hidden href="work/larder/" aria-label="Open Larder case study"
+            <a class="preview" hidden href="work/larder/" aria-label="Open Tavöla case study"
               ><img
-                src="assets/larder.jpg"
-                alt="Larder recipe library and fridge photo upload"
+                src="assets/tavola.jpg?v=2"
+                alt="Tavöla recipe library and fridge photo upload"
                 loading="lazy"
                 width="1280"
                 height="800"
@@ -193,8 +195,8 @@
                 aria-pressed="true"
                 data-screen="0"
                 data-slug="larder"
-                data-src="assets/larder.jpg"
-                data-alt="Larder — Discover"
+                data-src="assets/tavola.jpg?v=2"
+                data-alt="Tavöla — Discover"
               >
                 Discover</button
               ><button
@@ -202,7 +204,7 @@
                 data-screen="1"
                 data-slug="larder"
                 data-src="assets/fridge.jpg"
-                data-alt="Larder — Photo"
+                data-alt="Tavöla — Photo"
               >
                 Photo</button
               ><button
@@ -210,7 +212,7 @@
                 data-screen="2"
                 data-slug="larder"
                 data-src="assets/plan.jpg?v=2"
-                data-alt="Larder — Plan"
+                data-alt="Tavöla — Plan"
               >
                 Plan</button
               ><button
@@ -218,7 +220,7 @@
                 data-screen="3"
                 data-slug="larder"
                 data-src="assets/larder-mobile.jpg"
-                data-alt="Larder — Mobile"
+                data-alt="Tavöla — Mobile"
               >
                 Mobile
               </button>
@@ -251,7 +253,7 @@
             </div>
           </div>
           <a class="listthumb" href="work/larder/"
-            ><img loading="lazy" src="assets/larder.jpg" alt="Larder case study"
+            ><img loading="lazy" src="assets/tavola.jpg?v=2" alt="Tavöla case study"
           /></a>
           <a class="case" href="work/larder/">View case study ↗</a>
         </article>
@@ -268,6 +270,7 @@
             <div class="actions">
               <a class="study-link" href="work/arcanaverse/">View case study <span>↗</span></a
               ><button class="try" aria-expanded="false" data-feature="Show cards">Show interface</button>
+              <a class="project-git" href="https://github.com/Karson421/arcanaverse-showcase">GitHub ↗</a>
             </div>
           </div>
           <div class="scene">
@@ -333,6 +336,7 @@
             <div class="actions">
               <a class="study-link" href="work/pinkbook/">View case study <span>↗</span></a
               ><button class="try" aria-expanded="false" data-feature="Show covers">Show interface</button>
+              <a class="project-git" href="https://github.com/Karson421/blog-showcase">GitHub ↗</a>
             </div>
           </div>
           <div class="scene">
@@ -431,7 +435,8 @@
     </main>
     <footer>
       <a href="profile.html">Résumé ↗</a> <button id="motion" hidden type="button">Motion on</button>
-      <a href="https://github.com/Karson421">GitHub ↗</a><a href="#top">Back to top ↑</a>
+      <a href="https://github.com/Karson421">GitHub profile ↗</a>
+      <a href="https://github.com/Karson421/karson-portfolio">Portfolio on GitHub ↗</a><a href="#top">Back to top ↑</a>
     </footer>
     <script type="module" src="site.js?v=16"></script>
   </body>

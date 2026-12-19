@@ -80,3 +80,22 @@ $('#enlarge').onclick = () => {
   active.click();
   dialog.onclose = () => $('#enlarge').focus({ preventScroll: true });
 };
+
+document.querySelectorAll('.walk details').forEach((panel) => {
+  const video = panel.querySelector('video');
+  const chapters = [...panel.querySelectorAll('[data-time]')];
+  if (!video || !chapters.length) return;
+  for (const button of chapters) {
+    button.addEventListener('click', () => {
+      video.currentTime = Number(button.dataset.time);
+      video.play().catch(() => video.focus());
+    });
+  }
+  video.addEventListener('timeupdate', () => {
+    const current = chapters.filter(button => Number(button.dataset.time) <= video.currentTime).pop();
+    for (const button of chapters) {
+      if (button === current) button.setAttribute('aria-current', 'time');
+      else button.removeAttribute('aria-current');
+    }
+  });
+});

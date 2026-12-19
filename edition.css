@@ -1120,3 +1120,21 @@ body:not(.still) .issue {
     font-size: 13px;
   }
 }
+
+.education-jump{display:none}@media(max-width:760px){.education-jump{display:inline-flex;align-items:center;min-height:44px}}
+
+footer, #work .actions {flex-wrap:wrap}
+footer {gap:18px}
+.project-git, .walk summary small {font:500 14px/1.5 system-ui;letter-spacing:0}
+.project-git {padding-block:12px;text-decoration:underline;text-underline-offset:4px}
+.walk summary {cursor:pointer}
+.walk summary small {display:inline-block;margin-inline:12px;color:#535358}
+.film-note {max-width:68ch;line-height:1.6;color:#47474b}
+.chapters {display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.chapters button {border:1px solid #dadade;border-radius:24px;padding:0 15px;min-height:44px;font:500 14px system-ui;color:#222;background:#fff;cursor:pointer}
+.chapters time {font-variant-numeric:tabular-nums;opacity:.8;margin-right:6px}
+.chapters button:is(:hover,[aria-current]) {background:#202023;color:white;border-color:#202023}
+@media(max-width:540px){.walk summary small{display:block;margin:6px 0 0}.chapters button{font-size:13px;padding:0 12px}}
+
+.study .opening .choices {flex-wrap:wrap;justify-content:center;border-radius:22px}
+@media(max-width:540px){.study .opening .choices button{padding-inline:7px}.walk summary{flex-wrap:wrap}.walk summary small{order:2;flex-basis:100%}}

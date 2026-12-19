@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="../../assets/ks.png" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
   <title>Pinkbook · Karson Sun</title
   ><link rel="stylesheet" href="../../style.css?v=12" /><link
     rel="stylesheet"
-    href="../../edition.css?v=5"
+    href="../../edition.css?v=6"
   />
   <body class="study pinkbook">
     <header class="docked">
@@ -21,8 +23,8 @@
             <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
             ><a
               class="link"
-              href="https://github.com/Karson421/blog-showcase/tree/improve/journal-discovery"
-              >View source <span>↗</span></a
+              href="https://github.com/Karson421/blog-showcase"
+              >GitHub <span>↗</span></a
             >
           </div>
           <a class="read-on" href="#role">My contribution ↓</a>
@@ -45,12 +47,15 @@
                 hidden
                 ><img loading="lazy" src="../../assets/stories.jpg" alt="Pinkbook — Your stories"
               /></a>
+              <a class="shot" href="../../assets/pinkbook-signup.jpg" data-caption="Choose a portrait and a username. A short bio and birthday are optional." aria-label="Enlarge Sign up screen" hidden>
+                <img loading="lazy" src="../../assets/pinkbook-signup.jpg" alt="Choose a portrait and a username. A short bio and birthday are optional." />
+              </a>
               <span class="expand" aria-hidden="true">＋</span>
             </div>
             <div class="strip">
               <div class="choices" role="group" aria-label="Pinkbook screens">
                 <button aria-pressed="true">Explore</button
-                ><button aria-pressed="false">Your stories</button>
+                ><button aria-pressed="false">Your stories</button><button aria-pressed="false">Sign up</button>
               </div>
             </div>
             <p class="caption" aria-live="polite">A featured story leads into the community feed.</p>
@@ -128,7 +133,12 @@
 
       <section class="walk">
         <details>
-          <summary>Recorded walkthrough</summary>
+          <summary>Find a story <small>Watch walkthrough</small></summary>
+          <p class="film-note">SvelteKit sends separate search and sort parameters to the Node.js API. SQLite orders the matching articles without changing the title query.</p>
+          <div class="chapters" role="group" aria-label="Video chapters">
+            <button type="button" data-time="0"><time datetime="PT0S">0:00</time> Search by title</button>
+            <button type="button" data-time="5"><time datetime="PT5S">0:05</time> Change the sort order</button>
+          </div>
           <video
             playsinline
             controls
@@ -143,7 +153,7 @@
           </p>
         </details>
       </section>
-      <footer><a href="../../#work">All work</a><a href="../larder/">Next · Larder ↗</a></footer>
+      <footer><a href="../../#work">All work</a><a href="../larder/">Next · Tavöla ↗</a></footer>
     </main>
     <dialog aria-label="Project screenshots">
       <div class="panel">
@@ -156,7 +166,7 @@
       </div>
     </dialog>
 
-    <script type="module" src="../../gallery.js?v=5"></script>
+    <script type="module" src="../../gallery.js?v=6"></script>
     <script>
       const nodes = document.querySelectorAll('[data-node]');
       nodes.forEach(

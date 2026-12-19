@@ -1,0 +1,106 @@
+name: karson-showcase
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-0.0.0.0}:${HTTP_PORT:-80}:80"
+      - "${BIND_IP:-0.0.0.0}:${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/sites:ro
+      - certificates:/data
+    environment:
+      BLOG_HOST: ${BLOG_HOST:?set BLOG_HOST}
+      LARDER_HOST: ${LARDER_HOST:?set LARDER_HOST}
+      ARCANA_HOST: ${ARCANA_HOST:?set ARCANA_HOST}
+    networks:
+      default:
+        ipv4_address: 172.28.84.254
+  blog:
+    build: ${BLOG_DIR:-../../blog testing/blog-showcase}/backend
+    restart: unless-stopped
+    environment:
+      JWT_KEY: ${BLOG_SECRET:?set BLOG_SECRET}
+      FRONTEND_ORIGIN: https://${BLOG_HOST}${ORIGIN_SUFFIX:-}
+      SEED_SHOWCASE: "true"
+      DB_FILENAME: /srv/data/pinkbook.sqlite
+    volumes:
+      - journal:/srv/data
+      - uploads:/srv/public/images
+  tarot:
+    build: ${ARCANA_DIR:-../../arcanaverse/arcanaverse-showcase}/backend
+    restart: unless-stopped
+    environment:
+      TrustedProxy: 172.28.84.254
+      DatabaseProvider: Sqlite
+      ConnectionStrings__DefaultConnection: Data Source=/app/state/arcana.sqlite
+      JwtSettings__Secret: ${ARCANA_SECRET:?set ARCANA_SECRET}
+      JwtSettings__Issuer: arcana
+      JwtSettings__Audience: arcana-web
+      CorsPolicy__AllowedOrigins__0: https://${ARCANA_HOST}${ORIGIN_SUFFIX:-}
+      GuestLogin: "true"
+      UsageTotal: ${ARCANA_DAILY:-200}
+      UsagePerIp: ${ARCANA_PER_IP:-10}
+      UsageDir: /app/state/usage
+      OPENCODE_API_KEY: ${ARCANA_AI_KEY:-}
+      Firebase__CredentialsPath: /secrets/firebase.json
+      Logging__LogLevel__Default: Warning
+    volumes:
+      - readings:/app/state
+      - ./secrets:/secrets:ro
+  database:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: larder
+      POSTGRES_PASSWORD: ${PG_SECRET:?set PG_SECRET}
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d larder"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    volumes:
+      - kitchen:/var/lib/postgresql/data
+  larder:
+    build: ${LARDER_DIR:-../../larder/larder-showcase}/backend
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      TrustedProxy: 172.28.84.254
+      Jwt__Key: ${LARDER_SECRET:?set LARDER_SECRET}
+      Jwt__Issuer: larder
+      Jwt__Audience: larder-web
+      GoogleAuth__WebClientId: ${GOOGLE_CLIENT_ID:-}
+      GoogleAuth__IosClientId: ${GOOGLE_IOS_ID:-}
+      ConnectionStrings__DefaultConnection: Host=database;Database=larder;Username=postgres;Password=${PG_SECRET}
+      Larder__SeedCatalogue: "true"
+      Demo__Origin: https://${LARDER_HOST}${ORIGIN_SUFFIX:-}
+      Demo__Quick: ${LARDER_QUICK:-25}
+      Demo__Recipe: ${LARDER_RECIPE:-5}
+      Demo__Total: ${LARDER_DAILY:-200}
+      Covers__Daily: ${COVERS_DAILY:-20}
+      Covers__PerIp: ${COVERS_PER_IP:-6}
+      Demo__Storage: /app/state/usage
+      Covers__Storage: /app/state/covers
+      OPENCODE_API_KEY: ${LARDER_AI_KEY:-}
+      Logging__LogLevel__Default: Warning
+    volumes:
+      - pictures:/app/state
+      - sessions:/home/app/.aspnet/DataProtection-Keys
+      - ./catalogue.json:/app/catalogue.json:ro
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.84.0/24
+volumes:
+  certificates:
+  journal:
+  uploads:
+  readings:
+  kitchen:
+  pictures:
+  sessions:

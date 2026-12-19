@@ -9,3 +9,7 @@ The WebGL solver in fluid.js adapts Pavel Dobryakov's MIT-licensed [WebGL Fluid 
 The case studies are static pages in `work/`. Their architecture controls describe the team applications. The homepage card draw is a local example and does not contact a model. The meal comparison pairs an illustrative fridge image with a generated cover from the recorded Larder session. The Pinkbook covers use the showcase journal's sample photography.
 
 Use the print action on `profile.html` for a one-page résumé. Check education, grades, personal contributions and source links before publishing. The project has no build step.
+
+### Walkthrough playback check
+
+Serve MP4 files with byte ranges enabled. A request with `Range: bytes=0-99` should return HTTP 206 and a Content-Range header. From a fresh tab, open the final chapter of each case study before playing the video. Tavöla should start near 0:19, ArcanaVerse near 0:16 and Pinkbook near 0:05. Collapse the walkthrough and verify playback pauses.
