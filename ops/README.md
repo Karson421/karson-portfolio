@@ -8,7 +8,7 @@
 
 ## 三个应用
 
-使用当前文件夹布局，或把 BLOG_DIR、ARCANA_DIR 和 LARDER_DIR 设成三个仓库的绝对路径。构建脚本使用当前检出目录中的文件，包含已审阅的未提交修改。独立主机应使用相同的提交版本。Pinkbook 目前在 improve/journal-discovery 分支。推送前要带上两份依赖锁、容器配置和 Larder 的 scripts/web-catalogue.mjs。移除无关本机文件对发布包的影响。
+默认四个仓库在同一级目录，分别为 karson-portfolio、blog-showcase、arcanaverse-showcase、larder-showcase。其他布局可配置 BLOG_DIR、ARCANA_DIR 和 LARDER_DIR 的绝对路径。构建前核对各自的 main 提交及本地改动。
 
 | 应用 | 前端 | API | 持久数据 |
 | --- | --- | --- | --- |

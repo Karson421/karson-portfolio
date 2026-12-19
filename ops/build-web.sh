@@ -45,6 +45,6 @@ build() {
   cp -R "$out/." "$here/sites/$name/"
   cd "$here"
 }
-build "${BLOG_DIR:-$here/../../blog testing/blog-showcase}" blog
-build "${ARCANA_DIR:-$here/../../arcanaverse/arcanaverse-showcase}" arcana
-build "${LARDER_DIR:-$here/../../larder/larder-showcase}" larder
+build "${BLOG_DIR:-$here/../../blog-showcase}" blog
+build "${ARCANA_DIR:-$here/../../arcanaverse-showcase}" arcana
+build "${LARDER_DIR:-$here/../../larder-showcase}" larder

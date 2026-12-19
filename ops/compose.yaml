@@ -18,7 +18,7 @@ services:
       default:
         ipv4_address: 172.28.84.254
   blog:
-    build: ${BLOG_DIR:-../../blog testing/blog-showcase}/backend
+    build: ${BLOG_DIR:-../../blog-showcase}/backend
     restart: unless-stopped
     environment:
       JWT_KEY: ${BLOG_SECRET:?set BLOG_SECRET}
@@ -29,7 +29,7 @@ services:
       - journal:/srv/data
       - uploads:/srv/public/images
   tarot:
-    build: ${ARCANA_DIR:-../../arcanaverse/arcanaverse-showcase}/backend
+    build: ${ARCANA_DIR:-../../arcanaverse-showcase}/backend
     restart: unless-stopped
     environment:
       TrustedProxy: 172.28.84.254
@@ -63,7 +63,7 @@ services:
     volumes:
       - kitchen:/var/lib/postgresql/data
   larder:
-    build: ${LARDER_DIR:-../../larder/larder-showcase}/backend
+    build: ${LARDER_DIR:-../../larder-showcase}/backend
     restart: unless-stopped
     depends_on:
       database:
