@@ -4,9 +4,9 @@
   <link rel="icon" type="image/png" href="../../assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
   <title>Pinkbook · Karson Sun</title
-  ><link rel="stylesheet" href="../../style.css?v=14" /><link
+  ><link rel="stylesheet" href="../../style.css?v=15" /><link
     rel="stylesheet"
-    href="../../edition.css?v=8"
+    href="../../edition.css?v=9"
   />
   <body class="study pinkbook">
     <header class="docked">
@@ -17,7 +17,7 @@
         <div class="case-intro">
           <small>Project details　 /　 03</small>
           <h1>Pinkbook</h1>
-          <p>Searching and publishing stories</p>
+          <p>Accounts and publishing for a community journal</p>
           <p class="contribution">I built the account screens, user APIs and avatar preview for this publishing app.</p>
           <p class="stack">SvelteKit · Node.js · SQLite</p>
           <div class="study-actions">
@@ -72,48 +72,40 @@
         </div>
       </section>
       <section class="chapter flow">
-        <h2>How it works</h2>
-        <div class="nodes">
-          <button aria-pressed="true" data-node="0"><small>01</small>Search</button
-          ><button aria-pressed="false" data-node="1"><small>02</small>API</button
-          ><button aria-pressed="false" data-node="2"><small>03</small>SQLite</button
-          ><button aria-pressed="false" data-node="3"><small>04</small>Feed</button>
+        <h2>From sign-up to profile</h2>
+        <div class="nodes" role="group" aria-label="Explore the four steps">
+          <button type="button" aria-pressed="true" data-node="0"><small>01</small>Choose</button>
+          <button type="button" aria-pressed="false" data-node="1"><small>02</small>Preview</button>
+          <button type="button" aria-pressed="false" data-node="2"><small>03</small>Validate</button>
+          <button type="button" aria-pressed="false" data-node="3"><small>04</small>Save</button>
         </div>
         <div class="explain" aria-live="polite">
-          <p>
-            Readers choose title, writer or date. The compact search controls remain available while
-            scrolling.
-          </p>
-          <p hidden>The Node.js route accepts search terms separately from the requested ordering.</p>
-          <p hidden>
-            Search text is bound as a parameter. The query maps sort options to known columns and falls
-            back to publication date.
-          </p>
-          <p hidden>
-            The SvelteKit interface presents the matching stories in the chosen order, with images,
-            authors and dates.
-          </p>
+          <p>A new writer can pick a preset avatar or select a photo from their device. Both options share one preview.</p>
+          <p hidden>The browser displays the selected file locally. A writer can compare photos before sending one to the server.</p>
+          <p hidden>The form checks the file type and size. If a file is too large, the previous choice stays visible and the writer can select another image.</p>
+          <p hidden>When the writer submits the form, the Node.js API handles the chosen avatar. The response includes the new account details without returning the password.</p>
         </div>
       </section>
-      <section class="chapter">
-        <h2>Engineering</h2>
+      <section class="chapter engineering">
+        <h2>Photo previews</h2>
         <div>
-          <p>A writer should be able to change their mind before uploading a photo. The preview runs in the browser. The server handles the file when the writer saves.</p>
+          <p>A writer might try several photos before choosing one. Uploading every selection would send files the writer never intended to save.</p>
           <details>
-            <summary>What happens when a writer changes photos?</summary>
-            <p>Svelte creates a temporary URL for the selected image. It releases that URL when another image replaces it or the component closes.</p>
-            <a href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/frontend/src/lib/components/userComponents/UserAvatarRegister.svelte#L8-L32">See the avatar preview ↗</a>
-            <p>The Node.js upload middleware accepts one file up to 5 MB. It checks the declared image type and assigns a random filename.</p>
+            <summary>Where does the preview live?</summary>
+            <p>Svelte creates a temporary browser URL for the selected file. It releases the URL when another photo replaces it or when the component closes.</p>
+            <a href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/frontend/src/lib/components/userComponents/UserAvatarRegister.svelte#L8-L32">See the preview lifecycle ↗</a>
+            <p>The server accepts one image up to 5 MB, checks its declared type and gives the file a random name. The browser check gives immediate feedback while the server enforces the limit.</p>
             <a href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/backend/src/middleware/upload-icon-middleware.js">See the upload handler ↗</a>
           </details>
-          <h3>How to check it</h3>
-          <p>Try selecting a photo, then switch to a preset avatar. The preview should change immediately. An oversized image should display a message without replacing the current choice.</p>
+          <h3>Checking registration</h3>
+          <p>An integration test creates a writer with a preset avatar, checks for a 201 response, verifies that the password field is absent and signs in with the new account.</p>
+          <a class="test-link" href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/backend/test/showcase-flow.test.js#L120-L145">Read the registration test ↗</a>
         </div>
       </section>
 
       <section class="walk">
         <details>
-          <summary>Find a story <small>Watch walkthrough</small></summary>
+          <summary>Explore the journal <small>Watch walkthrough</small></summary>
           <p class="film-note">SvelteKit sends separate search and sort parameters to the Node.js API. SQLite orders the matching articles without changing the title query.</p>
           <div class="chapters" role="group" aria-label="Video chapters">
             <button type="button" data-time="0"><time datetime="PT0S">0:00</time> Search by title</button>

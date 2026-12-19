@@ -12,14 +12,72 @@ $('#copy').onclick = async () => {
   copyTimer = setTimeout(() => ($('#copy-status').textContent = ''), 2400);
 };
 const lines = $('.sculpture svg');
+const orbits = $('#orbits');
 for (let i = 0; i < 34; i++) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
   el.setAttribute('rx', 155 - i * 1.4);
   el.setAttribute('ry', 55 + i * 1.6);
   el.setAttribute('transform', 'rotate(' + i * 4.7 + ') translate(' + i * 0.95 + ' 0)');
-  el.style.setProperty('--tone', 'hsl(' + (210 + i * 6) + ' 88% 53%)');
-  lines.append(el);
+  orbits.append(el);
 }
+const bloom = $('#bloom');
+const scores = [...document.querySelectorAll('#education .result')];
+const grades = $('.grades');
+const education = $('#education');
+let hovering = false;
+let warmth = 0;
+let bloomFrame = 0;
+
+function paintBloom() {
+  bloomFrame = 0;
+  const rect = lines.parentElement.getBoundingClientRect();
+  if (rect.bottom < -100 || rect.top > innerHeight + 100) return;
+  const progress = (innerHeight - rect.top) / (innerHeight + rect.height);
+  const phase = progress * Math.PI * 2;
+  const target = hovering ? 1 : 0;
+  warmth = window.still ? target : warmth + (target - warmth) * 0.105;
+  if (Math.abs(target - warmth) < 0.004) warmth = target;
+  const travel = window.still ? 0 : progress;
+  const light = window.still ? 0 : ease(progress / 0.55) * (1 - ease((progress - 0.72) / 0.28));
+  const size = window.still ? 1 : 1 + 0.065 * light + warmth * (0.1 - 0.065 * light);
+  orbits.setAttribute('transform', 'rotate(' + (travel * 122 - 42) + ') scale(' + size + ')');
+  const distance = 400 - 275 * light;
+  const radius = distance * (1 - warmth) + 30 * warmth;
+  bloom.setAttribute('cx', radius * Math.cos(phase));
+  bloom.setAttribute('cy', radius * Math.sin(phase));
+  bloom.setAttribute('r', 204 + 46 * warmth);
+  if (warmth !== target) bloomFrame = requestAnimationFrame(paintBloom);
+}
+for (const type of ['pointerenter', 'pointerleave']) {
+  lines.parentElement.addEventListener(type, (event) => {
+    if (event.pointerType === 'touch') return;
+    hovering = type === 'pointerenter';
+    if (!bloomFrame) paintBloom();
+  });
+}
+
+// A band of colour stays near eye level. The nearest grade takes the strongest tint.
+function paintSpectrum() {
+  if (!bloomFrame) paintBloom();
+  const bounds = education.getBoundingClientRect();
+  if (bounds.bottom < 0 || bounds.top > innerHeight) return;
+  const focus = innerHeight * 0.46;
+  const positions = scores.map((node) => {
+    const box = node.getBoundingClientRect();
+    return box.height ? box.top + box.height / 2 - focus : Infinity;
+  });
+  const nearest = Math.min(...positions.map(Math.abs));
+  const spread = Math.min(124, innerHeight * 0.13);
+  scores.forEach((node, i) => {
+    const distance = positions[i];
+    if (!Number.isFinite(distance)) return;
+    const fade = ease((Math.abs(distance) - nearest) / spread);
+    node.style.setProperty('--shade', fade.toFixed(3));
+    node.style.setProperty('--phase', (50 + 48 * Math.sin(distance / 98 + i * 0.63)).toFixed(2) + '%');
+  });
+}
+grades.addEventListener('toggle', onScroll);
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(pointer:fine)');
 let preference = false;
@@ -100,11 +158,7 @@ function renderScroll() {
   const subtitleY = window.still ? 0 : Math.min(offset, height) + y * p;
   bio.style.transform = 'translateY(' + subtitleY + 'px)';
   cue.style.visibility = intro < 0.05 ? 'hidden' : 'visible';
-  if (!window.still && offset < height * 2.6)
-    lines.style.transform = 'rotate(' + (offset / height - 1.25) * 39 + 'deg)';
-  $('.photo img').style.transform = window.still
-    ? 'none'
-    : 'translateY(' + (ease((offset / height - 0.35) / 1.65) - 0.5) * 8 + '%) scale(1.1)';
+  paintSpectrum();
   hero.style.setProperty('--ink', window.still ? 0 : 1 - ease(offset / (height * 0.52)));
   header.classList.toggle('docked', dock);
   paintScenes();
@@ -139,21 +193,9 @@ document.fonts.ready.then(measure);
 reduced.onchange = fine.onchange = sync;
 sync();
 
-// One quiet sweep per visit, only once the GPA is easy to see.
-if ('IntersectionObserver' in window) {
-  const score = $('.degree strong');
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < 0.9) return;
-    if (!window.still) score.classList.add('highlight-score');
-    observer.disconnect();
-  }, { threshold: 0.9, rootMargin: '0px 0px -18% 0px' });
-  observer.observe(score);
-}
-
 // Keep the controls stationary. Move the two product layers at different speeds.
 function paintScenes() {
   if (window.still) {
-    lines.style.transform = '';
     return;
   }
   const h = innerHeight;

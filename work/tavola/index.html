@@ -4,9 +4,9 @@
   <link rel="icon" type="image/png" href="../../assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
   <title>Tavöla · Karson Sun</title
-  ><link rel="stylesheet" href="../../style.css?v=14" /><link
+  ><link rel="stylesheet" href="../../style.css?v=15" /><link
     rel="stylesheet"
-    href="../../edition.css?v=8"
+    href="../../edition.css?v=9"
   />
   <body class="study tavola">
     <header class="docked">
@@ -17,7 +17,7 @@
         <div class="case-intro">
           <small>Project details　 /　 01</small>
           <h1>Tavöla</h1>
-          <p>Turning a fridge photo into a meal plan</p>
+          <p>Meal planning from a fridge photo</p>
           <p class="contribution">I integrated fridge photo recognition and worked on sign-in and profiles.</p>
           <p class="stack">React Native · TypeScript · ASP.NET Core</p>
           <div class="study-actions">
@@ -90,63 +90,33 @@
         </div>
       </section>
       <section class="chapter flow">
-        <h2>How it works</h2>
-        <div class="nodes">
-          <button aria-pressed="true" data-node="0"><small>01</small>Fridge photo</button
-          ><button aria-pressed="false" data-node="1"><small>02</small>Recipe API</button
-          ><button aria-pressed="false" data-node="2"><small>03</small>Cover image</button
-          ><button aria-pressed="false" data-node="3"><small>04</small>Weekly plan</button>
+        <h2>From photo to dinner</h2>
+        <div class="nodes" role="group" aria-label="Explore the four steps">
+          <button type="button" aria-pressed="true" data-node="0"><small>01</small>Fridge photo</button>
+          <button type="button" aria-pressed="false" data-node="1"><small>02</small>Recipe data</button>
+          <button type="button" aria-pressed="false" data-node="2"><small>03</small>Dish images</button>
+          <button type="button" aria-pressed="false" data-node="3"><small>04</small>Weekly plan</button>
         </div>
         <div class="explain" aria-live="polite">
-          <p>
-            The mobile and web clients accept a photo and cooking preferences together. The walkthrough
-            uses an AI-generated sample fridge photo.
-          </p>
-          <p hidden>
-            The ASP.NET Core endpoint checks request size, chooses a model configuration and streams the
-            response. The client parses ingredients and steps.
-          </p>
-          <p hidden>
-            Recipe cards render before their illustrations. The server reuses matching covers and limits
-            paid attempts in public mode.
-          </p>
-          <p hidden>
-            A recipe and a future time enter the cooking queue. The steps remain accessible even when
-            image generation is unavailable.
-          </p>
+          <p>Start with a photo and a preference, such as a vegetarian dinner. Tavöla suggests meals that use ingredients already in the fridge.</p>
+          <p hidden>The app sends the photo and preferences to an ASP.NET Core API. Once the response is complete, the client extracts ingredients, quantities and cooking steps.</p>
+          <p hidden>The recipe cards appear first. The app requests images for the first two dishes separately, so the cook can compare recipes while the photos load.</p>
+          <p hidden>Choose a dish and a time. The planner keeps the recipe with the scheduled meal, so the cook can open the steps later without entering the ingredients again.</p>
         </div>
       </section>
-      <section class="chapter">
-        <h2>Engineering</h2>
+      <section class="chapter engineering">
+        <h2>Slow images</h2>
         <div>
-          <p>
-            A recipe can be ready before its cover image. The app displays ingredients and steps immediately, so a slow or failed image request never blocks cooking.
-          </p>
+          <p>A cook needs the method and quantities to get started. Waiting for a generated image adds a second delay and makes a usable recipe depend on an optional service.</p>
           <details>
-            <summary>How does a photo become a meal plan?</summary>
-            <p>
-              The app sends the photo and cooking preferences together. It parses the model’s response
-              into recipes with quantities and steps, so you can open a dish while its cover image is
-              still being generated.
-            </p>
-            <a
-              href="https://github.com/Karson421/tavola/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/AIModalScreen.tsx#L763-L826"
-              >See photo input and recipe parsing ↗</a
-            >
-            <p>
-              The planner uses the same recipe data. Pick a future time to add the meal to the cooking
-              queue without retyping the ingredients.
-            </p>
-            <a
-              href="https://github.com/Karson421/tavola/blob/1a54673aa538a5cd09c780087ac6005da6081c8b/frontend/src/screens/RecipeDetailScreen.tsx#L314-L325"
-              >See meal scheduling ↗</a
-            >
+            <summary>How can a recipe work without its image?</summary>
+            <p>The React Native screen adds the recipes to the conversation before requesting their images. Each response updates the matching recipe by ID, even if the second image arrives first.</p>
+            <a href="https://github.com/Karson421/tavola/blob/da24cdf6c5f20c4418b16d2abae46c9d2067f484/frontend/src/screens/AIModalScreen.tsx#L805-L819">See the update order ↗</a>
+            <p>If the image service is unavailable, the client returns an empty image reference. The recipe stays on screen with a placeholder.</p>
+            <a href="https://github.com/Karson421/tavola/blob/da24cdf6c5f20c4418b16d2abae46c9d2067f484/frontend/src/services/recipeCovers.ts">See the fallback ↗</a>
           </details>
-          <h3>Verification</h3>
-          <p>
-            The walkthrough checks the path from a photo to a scheduled dish. A separate quota check
-            reproduced a 429 response for cover requests without blocking the recipe.
-          </p>
+          <h3>Checking the failure path</h3>
+          <p>In a quota test, the image endpoint returned HTTP 429. The recipe still opened with its ingredients and steps. The walkthrough below shows the separate path from choosing a dish to scheduling dinner.</p>
         </div>
       </section>
 

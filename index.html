@@ -9,8 +9,8 @@
   <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="icon" type="image/png" href="assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="assets/ks.svg" /><title>Karson Sun · Selected Work</title>
-  <link rel="stylesheet" href="style.css?v=14" />
-  <link rel="stylesheet" href="edition.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="edition.css?v=10" />
   <body id="top">
     <header>
       <a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
@@ -50,7 +50,20 @@
               Karson Sun <span>New Zealand · <time id="localtime"></time></span>
             </figcaption>
           </figure>
-          <div class="sculpture" aria-hidden="true"><svg viewBox="-200 -200 400 400"></svg></div>
+          <div class="sculpture" aria-hidden="true"><svg viewBox="-210 -210 420 420">
+              <defs>
+                <radialGradient id="bloom" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="235">
+                  <stop stop-color="#00799a" />
+                  <stop offset=".22" stop-color="#2459ff" />
+                  <stop offset=".42" stop-color="#a124ec" />
+                  <stop offset=".61" stop-color="#ff126c" />
+                  <stop offset=".76" stop-color="#fb710e" />
+                  <stop offset=".88" stop-color="#009d89" />
+                  <stop offset="1" stop-color="#212124" />
+                </radialGradient>
+              </defs>
+              <g id="orbits"></g>
+            </svg></div>
         </div>
         <div class="portrait">
           <h2 class="eyebrow">About me · New Zealand</h2>
@@ -78,7 +91,7 @@
             <p>Master of Information Technology</p>
           </div>
           <div>
-            <strong>8.125 <i>/ 9</i></strong>
+            <strong><span class="result">8.125</span> <i>/ 9</i></strong>
             <p>GPA · First Class Honours</p>
           </div>
         </div>
@@ -98,61 +111,61 @@
                 <td>COMPSCI 718</td>
                 <th scope="row">Programming for Industry</th>
                 <td>30</td>
-                <td>A</td>
+                <td><span class="result">A</span></td>
               </tr>
               <tr>
                 <td>COMPSCI 719</td>
                 <th scope="row">Programming with Web Technologies</th>
                 <td>30</td>
-                <td>A+</td>
+                <td><span class="result">A+</span></td>
               </tr>
               <tr>
                 <td>COMPSCI 702</td>
                 <th scope="row">Security for Smart Devices</th>
                 <td>15</td>
-                <td>A+</td>
+                <td><span class="result">A+</span></td>
               </tr>
               <tr>
                 <td>COMPSCI 732</td>
                 <th scope="row">Software Tools and Techniques</th>
                 <td>15</td>
-                <td>A</td>
+                <td><span class="result">A</span></td>
               </tr>
               <tr>
                 <td>INFOSYS 703</td>
                 <th scope="row">Managing with Artificial Intelligence</th>
                 <td>15</td>
-                <td>A−</td>
+                <td><span class="result">A−</span></td>
               </tr>
               <tr>
                 <td>COMPSCI 701</td>
                 <th scope="row">Creating Maintainable Software</th>
                 <td>15</td>
-                <td>A−</td>
+                <td><span class="result">A−</span></td>
               </tr>
               <tr>
                 <td>COMPSCI 742</td>
                 <th scope="row">Advanced Internet: Global Data Communications</th>
                 <td>15</td>
-                <td>A−</td>
+                <td><span class="result">A−</span></td>
               </tr>
               <tr>
                 <td>DIGIHLTH 706</td>
                 <th scope="row">Health Data Analytics</th>
                 <td>15</td>
-                <td>A−</td>
+                <td><span class="result">A−</span></td>
               </tr>
               <tr>
                 <td>INFOSYS 722</td>
                 <th scope="row">Data Mining and Big Data</th>
                 <td>15</td>
-                <td>A+</td>
+                <td><span class="result">A+</span></td>
               </tr>
               <tr>
                 <td>COMPSCI 778</td>
                 <th scope="row">Internship</th>
                 <td>60</td>
-                <td>A+</td>
+                <td><span class="result">A+</span></td>
               </tr>
             </tbody>
           </table>
@@ -439,6 +452,6 @@
       <a href="https://github.com/Karson421">GitHub profile ↗</a>
       <a href="https://github.com/Karson421/portfolio">Portfolio on GitHub ↗</a><a href="#top">Back to top ↑</a>
     </footer>
-    <script type="module" src="site.js?v=18"></script>
+    <script type="module" src="site.js?v=20"></script>
   </body>
 </html>

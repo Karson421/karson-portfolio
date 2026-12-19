@@ -41,8 +41,7 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 .about-intro{align-self:start}
 .sculpture{width:95%;max-width:410px;margin:42px auto 0 -5%;aspect-ratio:1}
 .sculpture svg{width:100%;fill:none;stroke:#252525;stroke-width:1}
-ellipse{transition:stroke .56s}
-.sculpture:hover ellipse{stroke:var(--tone)}
+.sculpture svg #orbits{stroke:url(#bloom)}
 .lead{font-size:clamp(38px,4.1vw,70px);line-height:1.09;max-width:24ch;text-wrap:balance}
 .portrait p:not(.lead),.story p{font-weight:425;letter-spacing:-.025em;line-height:1.58;color:#5d5d63;font-size:clamp(17px,1.35vw,22px);max-width:54ch;margin-top:22px}
 .portrait p a{color:#1d1d1f;text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:4px}
@@ -165,11 +164,11 @@ details a{display:inline-block;margin-bottom:20px;text-decoration:underline;text
 .mark{visibility:hidden}
 #about{grid-template-columns:39% 1fr;gap:10%;padding:clamp(62px,8vw,128px) 0}
 .about-intro{position:relative;display:block;align-self:center}
-.photo{margin:0;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.photo{margin:0;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2/3}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
 .photo figcaption{position:absolute;inset:auto 0 0;padding:52px 20px 19px;background:linear-gradient(transparent,#0009);color:white;font-size:13px;display:flex;justify-content:space-between}
-.sculpture{position:absolute;width:31%;aspect-ratio:1;right:-12%;top:-9%;margin:0;mix-blend-mode:multiply}
-.sculpture svg{stroke-width:1.65}
+.sculpture{position:absolute;width:41%;aspect-ratio:1;right:-16%;top:-8%;margin:0}
+.sculpture svg{stroke-width:1.85;display:block}
 .portrait .eyebrow{margin-bottom:25px;font-size:15px;letter-spacing:-.02em}
 .portrait .lead{font-weight:455;font-size:clamp(36px,3.85vw,66px)}
 .reel{margin-left:26px}

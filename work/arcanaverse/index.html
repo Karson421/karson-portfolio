@@ -4,9 +4,9 @@
   <link rel="icon" type="image/png" href="../../assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
   <title>ArcanaVerse · Karson Sun</title
-  ><link rel="stylesheet" href="../../style.css?v=14" /><link
+  ><link rel="stylesheet" href="../../style.css?v=15" /><link
     rel="stylesheet"
-    href="../../edition.css?v=8"
+    href="../../edition.css?v=9"
   />
   <body class="study arcana">
     <header class="docked">
@@ -17,7 +17,7 @@
         <div class="case-intro">
           <small>Project details　 /　 02</small>
           <h1>ArcanaVerse</h1>
-          <p>Streaming a three-card reading</p>
+          <p>A live reading from three cards</p>
           <p class="contribution">I built the card selection flow and fixed how React displays a live reading.</p>
           <p class="stack">React · ASP.NET Core · Server-sent events</p>
           <div class="study-actions">
@@ -75,45 +75,33 @@
         </div>
       </section>
       <section class="chapter flow">
-        <h2>How it works</h2>
-        <div class="nodes">
-          <button aria-pressed="true" data-node="0"><small>01</small>Question</button
-          ><button aria-pressed="false" data-node="1"><small>02</small>Context</button
-          ><button aria-pressed="false" data-node="2"><small>03</small>Event stream</button
-          ><button aria-pressed="false" data-node="3"><small>04</small>Reading</button>
+        <h2>From question to reading</h2>
+        <div class="nodes" role="group" aria-label="Explore the four steps">
+          <button type="button" aria-pressed="true" data-node="0"><small>01</small>Question</button>
+          <button type="button" aria-pressed="false" data-node="1"><small>02</small>Context</button>
+          <button type="button" aria-pressed="false" data-node="2"><small>03</small>Live response</button>
+          <button type="button" aria-pressed="false" data-node="3"><small>04</small>Display</button>
         </div>
         <div class="explain" aria-live="polite">
-          <p>
-            A reader asks in their own words or chooses a theme, then selects three cards. The
-            interactive spread on the portfolio is a local sample.
-          </p>
-          <p hidden>
-            The API looks up the signed-in profile and resolves card IDs into names. Available profile
-            details, the question and the cards form the prompt.
-          </p>
-          <p hidden>
-            The .NET API sends an event for each piece of text. The showcase fix wraps multiline content
-            in JSON so paragraph breaks survive transport.
-          </p>
-          <p hidden>
-            A React hook buffers partial events and accumulates the answer before saving it. The reader
-            can start reading before generation finishes.
-          </p>
+          <p>Ask a question or pick a theme, then choose three cards. The live app generates a reading. The cards on the portfolio homepage give a sample response.</p>
+          <p hidden>The API looks up the selected cards and available profile details. It combines them with the question so the same cards can lead to different readings.</p>
+          <p hidden>ASP.NET Core sends each piece of the answer as a server-sent event. JSON encoding preserves line breaks inside the text.</p>
+          <p hidden>React shows the first complete piece as soon as it arrives, then adds the rest. Once the stream ends, the app saves the accumulated answer.</p>
         </div>
       </section>
-      <section class="chapter">
-        <h2>Engineering</h2>
+      <section class="chapter engineering">
+        <h2>Partial answers</h2>
         <div>
-          <p>A single update can arrive in several network packets. The original reader could lose part of a paragraph or save an incomplete answer.</p>
+          <p>The connection could be healthy even when the screen showed only a card name. A network read can end halfway through a character or contain several updates at once.</p>
           <details>
-            <summary>How does the reader handle partial responses?</summary>
-            <p>The API sends each text fragment as JSON inside a server-sent event. React keeps unfinished events between reads and displays each complete fragment as it arrives.</p>
-            <a href="https://github.com/Karson421/arcanaverse/blob/b6305c60caf1221654c627be1444dd05e2b632d7/frontend/src/hooks/useFortuneStream.js">Follow the response in React ↗</a>
-            <p>The client saves the accumulated answer when the stream ends. While it waits for the first words, it shows a progress indicator and ignores repeat submissions.</p>
+            <summary>How does React know when a message is complete?</summary>
+            <p>A streaming decoder preserves split characters. The reader keeps incomplete events in a buffer and adds complete messages to the answer in order.</p>
+            <a href="https://github.com/Karson421/arcanaverse/blob/b6305c60caf1221654c627be1444dd05e2b632d7/frontend/src/hooks/useFortuneStream.js">Inspect the stream reader ↗</a>
+            <p>A separate loading state covers the wait for the first words. While a request is active, a second tap cannot start another one.</p>
             <a href="https://github.com/Karson421/arcanaverse/blob/b6305c60caf1221654c627be1444dd05e2b632d7/frontend/src/__tests__/fortuneStream.test.jsx">Read the regression tests ↗</a>
           </details>
-          <h3>Regression tests</h3>
-          <p>Two tests split Markdown and JSON responses one byte at a time, including an accented character. A third checks that two rapid taps send one request and the first text appears before the stream ends.</p>
+          <h3>What the tests catch</h3>
+          <p>Two tests feed Markdown and JSON responses to the reader one byte at a time, including an accented character. They compare the displayed and saved text. A third test checks that two taps send one request and that text appears before the connection closes.</p>
         </div>
       </section>
 
