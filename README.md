@@ -1,14 +1,14 @@
 # Karson Sun · Graduate Software Engineer
 
-[Portfolio](https://karson421.github.io/karson-portfolio/) · [Résumé](https://karson421.github.io/karson-portfolio/profile.html)
+[Portfolio](https://karson421.github.io/portfolio/) · [Résumé](https://karson421.github.io/portfolio/profile.html)
 
 Explore three university team projects through live applications, interactive case studies and code examples.
 
 | Live application | Technology | Explore |
 | --- | --- | --- |
-| [Tavöla](https://tavola-20-89-97-249.sslip.io/) | React Native · Expo · TypeScript · ASP.NET Core 10 · PostgreSQL | [Case study](https://karson421.github.io/karson-portfolio/work/tavola/) · [GitHub](https://github.com/Karson421/tavola) |
-| [ArcanaVerse](https://arcanaverse-20-89-97-249.sslip.io/) | React · Vite · ASP.NET Core 10 · SQLite | [Case study](https://karson421.github.io/karson-portfolio/work/arcanaverse/) · [GitHub](https://github.com/Karson421/arcanaverse) |
-| [Pinkbook](https://pinkbook-20-89-97-249.sslip.io/) | SvelteKit · Express · Node.js · SQLite | [Case study](https://karson421.github.io/karson-portfolio/work/pinkbook/) · [GitHub](https://github.com/Karson421/pinkbook) |
+| [Tavöla](https://tavola-20-89-97-249.sslip.io/) | React Native · Expo · TypeScript · ASP.NET Core 10 · PostgreSQL | [Case study](https://karson421.github.io/portfolio/work/tavola/) · [GitHub](https://github.com/Karson421/tavola) |
+| [ArcanaVerse](https://arcanaverse-20-89-97-249.sslip.io/) | React · Vite · ASP.NET Core 10 · SQLite | [Case study](https://karson421.github.io/portfolio/work/arcanaverse/) · [GitHub](https://github.com/Karson421/arcanaverse) |
+| [Pinkbook](https://pinkbook-20-89-97-249.sslip.io/) | SvelteKit · Express · Node.js · SQLite | [Case study](https://karson421.github.io/portfolio/work/pinkbook/) · [GitHub](https://github.com/Karson421/pinkbook) |
 
 ## How it runs
 
